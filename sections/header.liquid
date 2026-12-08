@@ -128,10 +128,10 @@
       endif
     endif
   endif
-  {% comment %}
+  comment
     MEGAWHEELS: header search removed - 2026-12-08
-  {% endcomment %}
-  {% assign search = '' %}
+  endcomment
+  assign search = ''
 
   # Skip drawer search under specific conditions:
   # Always render if search_row is bottom
@@ -141,10 +141,10 @@
     assign skip_drawer_search = true
   endif
 
-  {% comment %}
+  comment
     MEGAWHEELS: drawer search removed - 2026-12-08
-  {% endcomment %}
-  {% assign drawer_search = '' %}
+  endcomment
+  assign drawer_search = ''
 
   assign show_language = section.settings.show_language
   if localization.available_languages.size <= 1
