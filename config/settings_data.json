@@ -9,6 +9,9 @@
  */
 {
   "current": {
+    "logo": "shopify://shop_images/MEGAWHEELS-LOGO.png",
+    "logo_inverse": "shopify://shop_images/MEGAWHEELS-LOGO.png",
+    "megawheels_theme_color": "#fed925",
     "logo_height": 36,
     "logo_height_mobile": 28,
     "page_background_color": "{{ settings.color_palette.background }}",
@@ -107,6 +110,13 @@
       "foreground": "#000000",
       "color1": "#333333",
       "color2": "#DFDFDF"
+    },
+    "blocks": {
+      "17270581071990108477": {
+        "type": "shopify://apps/hoppy-popups/blocks/Email_collection_Bar/0403c282-cb2c-4202-b054-d6c540cb0df9",
+        "disabled": false,
+        "settings": {}
+      }
     }
   },
   "presets": {

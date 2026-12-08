@@ -49,8 +49,10 @@
         "content_direction": "column",
         "gap": 32,
         "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 40,
-        "padding-block-end": 80
+        "padding-block-start": 80,
+        "padding-block-end": 80,
+        "padding_top_mobile": 88,
+        "padding_bottom_mobile": 88
       }
     }
   },

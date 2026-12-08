@@ -1,0 +1,118 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "trust_bar": {
+      "type": "megawheels-cert-bar",
+      "blocks": {
+        "perk_mLJ9Ki": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/ul_2_1.png",
+            "label": "UL Certification"
+          }
+        },
+        "perk_cgVVzR": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/icon-FCC-200x200.png",
+            "label": "FCC certification"
+          }
+        },
+        "perk_jMrccd": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/icon-ices.png",
+            "label": "ICES certification"
+          }
+        },
+        "perk_RAiXUR": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/icon-UN38.3-200x200.png",
+            "label": "UN38.3 report"
+          }
+        },
+        "perk_KRW6eF": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/icon-MSDS.png",
+            "label": "MSDS"
+          }
+        }
+      },
+      "block_order": [
+        "perk_mLJ9Ki",
+        "perk_cgVVzR",
+        "perk_jMrccd",
+        "perk_RAiXUR",
+        "perk_KRW6eF"
+      ],
+      "settings": {
+        "heading": "Store perks",
+        "background": "#FF0000",
+        "text_color": "#FFFFFF",
+        "padding_top": 12,
+        "padding_bottom": 12,
+        "padding_top_mobile": 14,
+        "padding_bottom_mobile": 14
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "heading": {
+          "type": "text",
+          "name": "t:names.title",
+          "settings": {
+            "text": "<h1>{{ closest.page.title }}</h1>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "page-content": {
+          "type": "page-content",
+          "settings": {},
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "page-content"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    }
+  },
+  "order": [
+    "trust_bar",
+    "main"
+  ]
+}

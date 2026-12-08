@@ -13,6 +13,21 @@ body {
 }
 
 :root {
+  --megawheels-design-width-pc: 1440;
+  --megawheels-design-width-mob: 750;
+  --rem: calc(100vw / var(--megawheels-design-width-pc));
+  --megawheels-theme-color: var(--color-primary-button-background);
+  --megawheels-text-primary: var(--color-foreground);
+  --megawheels-text-muted: rgb(var(--color-foreground-rgb) / 0.7);
+  --megawheels-section-title: 32;
+  --megawheels-section-title-mob: 38;
+  --megawheels-section-title-size: calc(var(--megawheels-section-title) * var(--rem));
+  --megawheels-button-height: 40;
+  --megawheels-button-height-mobile: 80;
+  --megawheels-button-radius: 40;
+  --megawheels-button-font-size: 14;
+  --megawheels-button-font-size-mobile: 22;
+  --megawheels-button-font-weight: 600;
   --hover-lift-amount: 4px;
   --hover-scale-amount: 1.03;
   --hover-subtle-zoom-amount: 1.015;
@@ -23,6 +38,21 @@ body {
   --surface-transition-timing: var(--ease-out-quad);
   --submenu-animation-speed: 360ms;
   --submenu-animation-easing: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@media screen and (max-width: 768px) {
+  :root {
+    --rem: calc(100vw / var(--megawheels-design-width-mob));
+    --megawheels-section-title-size: calc(var(--megawheels-section-title-mob) * var(--rem));
+  }
+}
+
+.megawheels-section-title {
+  margin: 0;
+  font-size: var(--megawheels-section-title-size);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--megawheels-text-primary);
 }
 
 html {
@@ -1619,8 +1649,85 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) .volume-pricing-note {
   }
 }
 
-.shopify-policy__container {
-  padding-block: var(--padding-xl);
+/* Shopify injects storefront/policy-*.css after theme CSS with max-width: 65ch.
+   #MainContent raises specificity so the page-width rules actually apply. */
+#MainContent .shopify-policy__container {
+  width: calc(1100 * var(--rem));
+  max-width: 100%;
+  margin: 0 auto;
+  padding: calc(80 * var(--rem)) 0;
+  box-sizing: border-box;
+}
+
+#MainContent .shopify-policy__title {
+  margin: 0 0 calc(48 * var(--rem));
+  text-align: start;
+}
+
+#MainContent .shopify-policy__title :is(h1, h2) {
+  margin: 0;
+  font-size: var(--megawheels-section-title-size);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--megawheels-text-primary);
+}
+
+#MainContent .shopify-policy__body,
+#MainContent .shopify-policy__body .rte {
+  color: var(--megawheels-text-primary);
+  font-size: calc(14 * var(--rem));
+  line-height: calc(18 * var(--rem));
+  font-weight: 400;
+}
+
+#MainContent .shopify-policy__body :is(h2, h3) {
+  margin: calc(32 * var(--rem)) 0 calc(16 * var(--rem));
+  font-size: calc(18 * var(--rem));
+  line-height: calc(22 * var(--rem));
+  font-weight: 700;
+  color: var(--megawheels-text-primary);
+}
+
+#MainContent .shopify-policy__body :is(p, ul, ol) {
+  margin: 0 0 calc(16 * var(--rem));
+}
+
+#MainContent .shopify-policy__body a {
+  color: var(--megawheels-text-primary);
+  text-decoration: underline;
+  text-underline-offset: calc(2 * var(--rem));
+}
+
+#MainContent .shopify-policy__body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+@media (hover: hover) {
+  #MainContent .shopify-policy__body a:hover {
+    color: var(--megawheels-theme-color);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  #MainContent .shopify-policy__container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: calc(88 * var(--rem)) calc(40 * var(--rem));
+  }
+
+  #MainContent .shopify-policy__body,
+  #MainContent .shopify-policy__body .rte {
+    font-size: calc(20 * var(--rem));
+    line-height: calc(32 * var(--rem));
+  }
+
+  #MainContent .shopify-policy__body :is(h2, h3) {
+    font-size: calc(28 * var(--rem));
+    line-height: calc(36 * var(--rem));
+  }
 }
 
 /* Radio buttons and checkboxes - shared base styles */

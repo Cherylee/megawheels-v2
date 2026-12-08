@@ -1,0 +1,17 @@
+{%- doc -%}
+  Configurable mega menu overlay. Rows and promo come from rendered theme blocks.
+
+  @param {string} rows - Category rows HTML
+  @param {string} [promo] - Promo HTML
+{%- enddoc -%}
+
+{%- if rows != blank -%}
+  <div class="mw-mega{% if promo != blank %} mw-mega--promo{% endif %}">
+    <div class="mw-mega__shell">
+      <div class="mw-mega__main">
+        {{ rows }}
+      </div>
+      {{ promo }}
+    </div>
+  </div>
+{%- endif -%}

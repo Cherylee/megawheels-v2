@@ -24,7 +24,7 @@
       </span>
 
       <span class="svg-wrapper {% if display_style != 'icon' %}desktop:hidden{% endif %}">
-        {{ 'icon-search.svg' | inline_asset_content }}
+        {% render 'megawheels-header-icon', image: icon_image, fallback: 'search' %}
       </span>
     </button>
   </search-button>
@@ -36,6 +36,13 @@
     --search-border-width: var(--style-border-width-inputs);
 
     display: flex;
+  }
+
+  .search-action .header-actions__custom-icon {
+    width: var(--icon-size-md, 20px);
+    height: var(--icon-size-md, 20px);
+    object-fit: contain;
+    display: block;
   }
 
   @media screen and (max-width: 749px) {

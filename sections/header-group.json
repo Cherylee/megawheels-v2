@@ -72,8 +72,136 @@
             "drawer_dividers": false
           },
           "blocks": {}
+        },
+        "dropdown_scooter": {
+          "type": "_mega-dropdown",
+          "settings": {
+            "menu_item": "Electric Scooter",
+            "view_all_label": "View All"
+          }
+        },
+        "cat_commuter": {
+          "type": "_mega-category",
+          "settings": {
+            "menu_item": "Electric Scooter",
+            "title": "Commuter Electric Scooters",
+            "link": "shopify://collections/commuter-electric-scooters",
+            "product_1": "c2-electric-scooter",
+            "product_2": "a6l-max-electric-scooter",
+            "product_3": "m1-electric-scooter"
+          }
+        },
+        "cat_lite": {
+          "type": "_mega-category",
+          "settings": {
+            "menu_item": "Electric Scooter",
+            "title": "Lightweight & Portable",
+            "link": "shopify://collections/lightweight-portable-electric-scooters",
+            "product_1": "m1-lite-electric-scooter",
+            "product_2": "m1-electric-scooter",
+            "product_3": "a1a-electric-scooter"
+          }
+        },
+        "cat_offroad": {
+          "type": "_mega-category",
+          "settings": {
+            "menu_item": "Electric Scooter",
+            "title": "Off-road Electric Scooters",
+            "link": "shopify://collections/off-road-electric-scooters",
+            "product_1": "gt01-pro-electric-scooter",
+            "product_2": "a6l-max-electric-scooter",
+            "product_3": "m1-electric-scooter"
+          }
+        },
+        "cat_seat": {
+          "type": "_mega-category",
+          "settings": {
+            "menu_item": "Electric Scooter",
+            "title": "Electric Scooters with Seat",
+            "link": "shopify://collections/electric-scooters-with-seat",
+            "product_1": "r1-electric-scooter-with-seat",
+            "product_2": "c2-electric-scooter",
+            "product_3": "a1a-electric-scooter"
+          }
+        },
+        "cat_all": {
+          "type": "_mega-category",
+          "settings": {
+            "menu_item": "Electric Scooter",
+            "title": "All Electric Scooters",
+            "link": "shopify://collections/electric-scooters",
+            "product_1": "c2-electric-scooter",
+            "product_2": "a6l-max-electric-scooter",
+            "product_3": "m1-electric-scooter"
+          }
+        },
+        "dropdown_sale": {
+          "type": "_mega-dropdown",
+          "settings": {
+            "menu_item": "Christmas Sale",
+            "view_all_label": "View All"
+          }
+        },
+        "cat_sale": {
+          "type": "_mega-category",
+          "settings": {
+            "menu_item": "Christmas Sale",
+            "title": "Christmas Sale",
+            "link": "shopify://pages/sales",
+            "product_1": "c2-electric-scooter",
+            "product_2": "a6l-max-electric-scooter",
+            "product_3": "m1-electric-scooter"
+          }
+        },
+        "dropdown_suitcase": {
+          "type": "_mega-dropdown",
+          "settings": {
+            "menu_item": "Electric Suitcase",
+            "view_all_label": "View All"
+          }
+        },
+        "cat_luggage": {
+          "type": "_mega-category",
+          "settings": {
+            "menu_item": "Electric Suitcase",
+            "title": "Electric Luggage",
+            "link": "shopify://products/l2-electric-luggage",
+            "product_1": "l2-electric-luggage"
+          }
+        },
+        "dropdown_parts": {
+          "type": "_mega-dropdown",
+          "settings": {
+            "menu_item": "Accessories",
+            "view_all_label": "View All"
+          }
+        },
+        "cat_parts": {
+          "type": "_mega-category",
+          "settings": {
+            "menu_item": "Accessories",
+            "title": "Electric Scooter Parts",
+            "link": "shopify://collections/parts",
+            "product_1": "a1c-electric-scooter-charger",
+            "product_2": "a1c-electric-scooter-display",
+            "product_3": "a1c-electric-scooter-front-wheel"
+          }
         }
       },
+      "block_order": [
+        "dropdown_scooter",
+        "cat_commuter",
+        "cat_lite",
+        "cat_offroad",
+        "cat_seat",
+        "cat_all",
+        "dropdown_sale",
+        "cat_sale",
+        "dropdown_suitcase",
+        "cat_luggage",
+        "dropdown_parts",
+        "cat_parts"
+      ],
       "settings": {
         "logo_position": "left",
         "menu_position": "left",

@@ -1,0 +1,89 @@
+{%- if mw_part != 'category' -%}
+  {%- assign item_key = block.settings.menu_item | downcase | strip -%}
+  {%- assign match_title = target_menu | downcase | strip -%}
+  {%- if block.settings.promo_image != blank and target_menu == blank or block.settings.promo_image != blank and item_key == match_title -%}
+    {%- assign promo_image = block.settings.promo_image -%}
+    {%- assign promo_height = 560 | divided_by: promo_image.aspect_ratio | round -%}
+    {%- if block.settings.promo_link != blank -%}
+      <a class="mw-mega__promo" href="{{ block.settings.promo_link }}" data-menu-item="{{ item_key | escape }}" {{ block.shopify_attributes }}>
+    {%- else -%}
+      <div class="mw-mega__promo" data-menu-item="{{ item_key | escape }}" {{ block.shopify_attributes }}>
+    {%- endif -%}
+      {{
+        promo_image
+        | image_url: width: 560
+        | image_tag:
+          widths: '280, 560',
+          sizes: '228px',
+          width: 560,
+          height: promo_height,
+          loading: 'lazy',
+          alt: promo_image.alt,
+          class: 'mw-mega__promo-img'
+      }}
+      {%- if block.settings.promo_heading != blank or block.settings.promo_text != blank or block.settings.promo_button_label != blank -%}
+        <span class="mw-mega__promo-copy">
+          {%- if block.settings.promo_heading != blank -%}
+            <span class="mw-mega__promo-heading">{{ block.settings.promo_heading | escape }}</span>
+          {%- endif -%}
+          {%- if block.settings.promo_text != blank -%}
+            <span class="mw-mega__promo-text">{{ block.settings.promo_text | escape }}</span>
+          {%- endif -%}
+          {%- if block.settings.promo_button_label != blank -%}
+            <span class="mw-mega__promo-button">{{ block.settings.promo_button_label | escape }}</span>
+          {%- endif -%}
+        </span>
+      {%- endif -%}
+    {%- if block.settings.promo_link != blank -%}
+      </a>
+    {%- else -%}
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Dropdown settings",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "menu_item",
+      "label": "Menu item",
+      "info": "Must match the top-level menu label, e.g. Electric Scooter"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View all label",
+      "default": "View All"
+    },
+    {
+      "type": "image_picker",
+      "id": "promo_image",
+      "label": "Promo image"
+    },
+    {
+      "type": "text",
+      "id": "promo_heading",
+      "label": "Promo heading"
+    },
+    {
+      "type": "text",
+      "id": "promo_text",
+      "label": "Promo text"
+    },
+    {
+      "type": "text",
+      "id": "promo_button_label",
+      "label": "Promo button"
+    },
+    {
+      "type": "url",
+      "id": "promo_link",
+      "label": "Promo link"
+    }
+  ]
+}
+{% endschema %}

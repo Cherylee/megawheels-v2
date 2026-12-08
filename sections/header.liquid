@@ -105,7 +105,7 @@
   endif
 
   capture search
-    render 'search', style: search_style, class: search_class, display_style: section.settings.actions_display_style
+    render 'search', style: search_style, class: search_class, display_style: section.settings.actions_display_style, icon_image: section.settings.search_icon
   endcapture
 
   # Skip drawer search under specific conditions:
@@ -118,7 +118,7 @@
 
   if section.settings.search_row == 'bottom' or search_style != 'none' and skip_drawer_search == false
     capture drawer_search
-      render 'search', class: 'search-action--hidden-on-menu', style: search_style, display_style: section.settings.actions_display_style
+      render 'search', class: 'search-action--hidden-on-menu', style: search_style, display_style: section.settings.actions_display_style, icon_image: section.settings.search_icon
     endcapture
   endif
 
@@ -326,6 +326,11 @@
       {{ navigation_bar }}
     </div>
   {% endif %}
+  <div id="mw-mega-source" hidden>
+    {% content_for 'blocks' %}
+  </div>
+  <div id="mw-mega-host" class="mw-mega-host"></div>
+  {% render 'megawheels-mega-bind' %}
 </header-component>
 
 <script
@@ -349,6 +354,10 @@
     display: block;
     contain: layout style;
     background: transparent;
+
+    &:has(.mw-mega) {
+      overflow: visible;
+    }
 
     a,
     .button,
@@ -870,6 +879,63 @@
     contain-intrinsic-size: 0px 500px;
   }
 
+  .header-menu .mw-mega-submenu {
+    content-visibility: visible;
+    contain-intrinsic-size: unset;
+  }
+
+  .mw-mega-host {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    z-index: var(--layer-header-menu, 20);
+    background: #fff;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.12);
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(calc(-12 * var(--rem)));
+    transition: opacity 0.28s ease, transform 0.32s ease, visibility 0.32s ease;
+  }
+
+  .mw-mega-host.is-open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mw-mega-host {
+      transform: none;
+      transition: none;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .mw-mega-host {
+      display: none !important;
+    }
+  }
+
+  .mw-mega-panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .mw-mega-panel.is-open {
+    position: relative;
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 1;
+  }
+
   /* Force visibility when open/animating and in overflow submenu to prevent layout issues */
   .header-menu details[open] .menu-list__submenu,
   .header-menu .menu-list__submenu[data-active],
@@ -1135,6 +1201,22 @@
       "id": "show_search",
       "label": "t:settings.search_icon",
       "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "search_icon",
+      "label": "Search icon",
+      "visible_if": "{{ section.settings.show_search }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "account_icon",
+      "label": "Account icon"
+    },
+    {
+      "type": "image_picker",
+      "id": "cart_icon",
+      "label": "Cart icon"
     },
     {
       "type": "select",
@@ -1499,6 +1581,14 @@
       "label": "t:settings.text_color_transparent",
       "placeholder": "t:settings.default",
       "visible_if": "{{ section.settings.enable_transparent_header_collection }}"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_mega-dropdown"
+    },
+    {
+      "type": "_mega-category"
     }
   ],
   "presets": []

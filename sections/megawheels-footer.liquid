@@ -1,0 +1,838 @@
+<footer class="mw-footer">
+  <div class="mw-footer__shell">
+    <div class="mw-footer__top">
+      <div class="mw-footer__columns">
+        <details class="mw-footer__acc" open>
+          <summary class="mw-footer__heading">{{ section.settings.shop_heading | escape }}</summary>
+          <div class="mw-footer__fold">
+            <ul class="mw-footer__links">
+              <li><a href="/pages/sales">Christmas Sale</a></li>
+              <li><a href="/pages/scooter-collection">Electric Scooter</a></li>
+              <li><a href="/products/l2-electric-luggage">Electric Suitcase</a></li>
+              <li><a href="/collections/parts">Accessories</a></li>
+              <li><a href="/collections/all-products">All products</a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="mw-footer__acc" open>
+          <summary class="mw-footer__heading">{{ section.settings.support_heading | escape }}</summary>
+          <div class="mw-footer__fold">
+            <ul class="mw-footer__links">
+              <li><a href="/pages/contact-us">Contact Us</a></li>
+              <li><a href="/pages/warranty">Warranty</a></li>
+              <li><a href="/pages/shipping">Shipping Policy</a></li>
+              <li><a href="/pages/return-and-refund">Return & Refund</a></li>
+              <li><a href="/pages/payments">Payment methods</a></li>
+              <li><a href="/pages/user-manuals">User Manual</a></li>
+            </ul>
+          </div>
+        </details>
+        <details class="mw-footer__acc" open>
+          <summary class="mw-footer__heading">{{ section.settings.about_heading | escape }}</summary>
+          <div class="mw-footer__fold">
+            <ul class="mw-footer__links">
+              <li><a href="/pages/our-story">About Us</a></li>
+              <li><a href="/blogs/post">Blog Posts</a></li>
+              <li><a href="/pages/affiliate-program">Affiliate Program</a></li>
+              <li><a href="/pages/certification">Product Certificate</a></li>
+              {%- if shop.terms_of_service != blank -%}
+                <li><a href="{{ shop.terms_of_service.url }}">Terms of Service</a></li>
+              {%- endif -%}
+              {%- if shop.privacy_policy != blank -%}
+                <li><a href="{{ shop.privacy_policy.url }}">Privacy Policy</a></li>
+              {%- endif -%}
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="mw-footer__news">
+        {%- if settings.logo != blank -%}
+          <a class="mw-footer__logo" href="{{ routes.root_url }}">
+            {%- assign footer_logo_width = 640 -%}
+            {%- assign footer_logo_height = footer_logo_width | divided_by: settings.logo.aspect_ratio | round -%}
+            {{
+              settings.logo
+              | image_url: width: footer_logo_width
+              | image_tag:
+                widths: '200, 320, 480, 640, 800',
+                sizes: '(max-width: 768px) 22vw, 12vw',
+                width: footer_logo_width,
+                height: footer_logo_height,
+                alt: shop.name,
+                class: 'mw-footer__logo-img',
+                loading: 'lazy'
+            }}
+          </a>
+        {%- else -%}
+          <a class="mw-footer__logo mw-footer__logo-text" href="{{ routes.root_url }}">{{ shop.name }}</a>
+        {%- endif -%}
+
+        <p class="mw-footer__news-title">{{ section.settings.newsletter_heading | escape }}</p>
+
+        {%- form 'customer', id: 'footer-newsletter', class: 'mw-footer__form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="mw-footer__note mw-footer__note--success" role="status">
+              {{ section.settings.success_message | escape }}
+            </p>
+          {%- else -%}
+            {%- if form.errors -%}
+              <p class="mw-footer__note mw-footer__note--error" role="alert">
+                {{ form.errors.translated_fields.email | capitalize }}
+                {{ form.errors.messages.email }}
+              </p>
+            {%- endif -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <div class="mw-footer__form-row">
+              <label class="visually-hidden" for="FooterEmail-{{ section.id }}">{{ section.settings.email_placeholder | escape }}</label>
+              <input
+                id="FooterEmail-{{ section.id }}"
+                class="mw-footer__email"
+                type="email"
+                name="contact[email]"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="off"
+                enterkeyhint="send"
+                placeholder="{{ section.settings.email_placeholder | escape }}"
+                required
+                {% if form.errors %}
+                  aria-invalid="true"
+                  autofocus
+                {% endif %}
+              >
+              <button class="mw-footer__submit" type="submit">{{ section.settings.button_label | escape }}</button>
+            </div>
+          {%- endif -%}
+        {%- endform -%}
+
+        {%- if section.settings.newsletter_text != blank -%}
+          <p class="mw-footer__note">{{ section.settings.newsletter_text | escape }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.contact_heading != blank or section.settings.contact_email != blank or section.settings.contact_hours != blank -%}
+          <div class="mw-footer__contact">
+            {%- if section.settings.contact_heading != blank -%}
+              <p class="mw-footer__contact-title">{{ section.settings.contact_heading | escape }}</p>
+            {%- endif -%}
+            {%- if section.settings.contact_email != blank -%}
+              <a class="mw-footer__contact-row" href="mailto:{{ section.settings.contact_email | escape }}">
+                <svg class="mw-footer__contact-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                  <path fill="none" stroke="currentColor" stroke-width="1.5" d="M3.2 5.2h13.6v9.6H3.2z"></path>
+                  <path fill="none" stroke="currentColor" stroke-width="1.5" d="M3.4 5.5 10 11.2 16.6 5.5"></path>
+                </svg>
+                <span>{{ section.settings.contact_email | escape }}</span>
+              </a>
+            {%- endif -%}
+            {%- if section.settings.contact_hours != blank -%}
+              <p class="mw-footer__contact-row">
+                <svg class="mw-footer__contact-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                  <circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+                  <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M10 6.4V10l2.6 1.8"></path>
+                </svg>
+                <span>{{ section.settings.contact_hours | escape }}</span>
+              </p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="mw-footer__bottom">
+      <div class="mw-footer__social">
+        {%- if section.settings.facebook_url != blank -%}
+          <a href="{{ section.settings.facebook_url }}" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true">{% render 'icon', icon: 'facebook' %}</svg></a>
+        {%- endif -%}
+        {%- if section.settings.instagram_url != blank -%}
+          <a href="{{ section.settings.instagram_url }}" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true">{% render 'icon', icon: 'instagram' %}</svg></a>
+        {%- endif -%}
+        {%- if section.settings.youtube_url != blank -%}
+          <a href="{{ section.settings.youtube_url }}" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true">{% render 'icon', icon: 'youtube' %}</svg></a>
+        {%- endif -%}
+        {%- if section.settings.tiktok_url != blank -%}
+          <a href="{{ section.settings.tiktok_url }}" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true">{% render 'icon', icon: 'tiktok' %}</svg></a>
+        {%- endif -%}
+        {%- if section.settings.linkedin_url != blank -%}
+          <a href="{{ section.settings.linkedin_url }}" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true">{% render 'icon', icon: 'linkedin' %}</svg></a>
+        {%- endif -%}
+        {%- if section.settings.twitter_url != blank -%}
+          <a href="{{ section.settings.twitter_url }}" aria-label="X" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true">{% render 'icon', icon: 'twitter' %}</svg></a>
+        {%- endif -%}
+      </div>
+      <p class="mw-footer__copy">© {{ 'now' | date: '%Y' }} {{ shop.name }}. All Rights Reserved.</p>
+      <ul class="mw-footer__payments">
+        {%- for type in shop.enabled_payment_types -%}
+          <li>{{ type | payment_type_svg_tag }}</li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</footer>
+<script>
+  (function () {
+    var items = document.querySelectorAll('#shopify-section-{{ section.id }} .mw-footer__acc');
+    if (!items.length) return;
+    var query = window.matchMedia('(max-width: 768px)');
+    var duration = 360;
+
+    function closeItem(el, immediate) {
+      el.classList.remove('is-open');
+      if (immediate) {
+        el.removeAttribute('open');
+        return;
+      }
+      window.setTimeout(function () {
+        if (!el.classList.contains('is-open')) el.removeAttribute('open');
+      }, duration);
+    }
+
+    function openItem(el) {
+      el.setAttribute('open', '');
+      window.requestAnimationFrame(function () {
+        el.classList.add('is-open');
+      });
+    }
+
+    function sync(initial) {
+      for (var i = 0; i < items.length; i++) {
+        if (query.matches) {
+          if (initial) closeItem(items[i], true);
+        } else {
+          items[i].classList.remove('is-open');
+          items[i].setAttribute('open', '');
+        }
+      }
+    }
+
+    for (var i = 0; i < items.length; i++) {
+      (function (el) {
+        var summary = el.querySelector('summary');
+        if (!summary) return;
+        summary.addEventListener('click', function (event) {
+          if (!query.matches) return;
+          event.preventDefault();
+          if (el.classList.contains('is-open')) closeItem(el, false);
+          else openItem(el);
+        });
+      })(items[i]);
+    }
+
+    sync(true);
+    if (query.addEventListener) query.addEventListener('change', function () { sync(true); });
+    else query.addListener(function () { sync(true); });
+  })();
+</script>
+
+{% stylesheet %}
+  .mw-footer {
+    background: #141414;
+    color: #fff;
+    padding-top: calc(var(--mw-footer-pad-top, 80) * var(--rem));
+    padding-bottom: calc(var(--mw-footer-pad-bottom, 40) * var(--rem));
+  }
+
+  .mw-footer__shell {
+    width: calc(1100 * var(--rem));
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .mw-footer__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: calc(48 * var(--rem));
+  }
+
+  .mw-footer__columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(24 * var(--rem));
+  }
+
+  .mw-footer__acc {
+    min-width: 0;
+  }
+
+  .mw-footer__heading,
+  .mw-footer__heading:hover,
+  .mw-footer__heading:focus,
+  .mw-footer__heading:active,
+  .mw-footer details[open] > .mw-footer__heading {
+    margin: 0 0 calc(18 * var(--rem));
+    font-size: calc(13 * var(--rem));
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    list-style: none;
+    cursor: default;
+    pointer-events: none;
+    color: #fff;
+  }
+
+  .mw-footer__heading::-webkit-details-marker,
+  .mw-footer__heading::marker {
+    display: none;
+  }
+
+  .mw-footer__links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: calc(10 * var(--rem));
+  }
+
+  .mw-footer__links a,
+  .mw-footer__links a:link,
+  .mw-footer__links a:visited,
+  .mw-footer__links a:hover,
+  .mw-footer__links a:active,
+  .mw-footer details[open] .mw-footer__links a {
+    color: rgb(255 255 255 / 0.82);
+    font-size: calc(14 * var(--rem));
+    line-height: calc(18 * var(--rem));
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  .mw-footer__logo {
+    display: inline-block;
+    margin-bottom: calc(20 * var(--rem));
+  }
+
+  .mw-footer__logo-img {
+    width: calc(160 * var(--rem));
+    height: auto;
+  }
+
+  .mw-footer__logo-text {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .mw-footer__news-title,
+  .mw-footer__contact-title {
+    margin: 0 0 calc(16 * var(--rem));
+    color: #fff;
+    font-size: calc(14 * var(--rem));
+    line-height: calc(18 * var(--rem));
+    font-weight: 700;
+  }
+
+  .mw-footer__form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    max-width: calc(420 * var(--rem));
+  }
+
+  .mw-footer__form-row {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .mw-footer input.mw-footer__email {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid rgb(255 255 255 / 0.35);
+    border-right: 0;
+    border-radius: calc(4 * var(--rem)) 0 0 calc(4 * var(--rem));
+    background-color: transparent;
+    color: #fff;
+    box-shadow: none;
+    padding: 0 calc(14 * var(--rem));
+    font-size: calc(14 * var(--rem));
+  }
+
+  .mw-footer input.mw-footer__email:focus {
+    background-color: transparent;
+    color: #fff;
+    outline: none;
+    box-shadow: none;
+  }
+
+  .mw-footer input.mw-footer__email::placeholder {
+    color: rgb(255 255 255 / 0.55);
+  }
+
+  .mw-footer__submit {
+    border: 0;
+    border-radius: 0 calc(4 * var(--rem)) calc(4 * var(--rem)) 0;
+    background: var(--megawheels-theme-color);
+    color: #111;
+    padding: 0 calc(18 * var(--rem));
+    min-height: calc(var(--megawheels-button-height, 40) * var(--rem));
+    font-size: calc(var(--megawheels-button-font-size, 14) * var(--rem));
+    font-weight: var(--megawheels-button-font-weight, 600);
+    cursor: pointer;
+  }
+
+  .mw-footer__note {
+    margin: calc(14 * var(--rem)) 0 0;
+    max-width: calc(420 * var(--rem));
+    color: rgb(255 255 255 / 0.62);
+    font-size: calc(12 * var(--rem));
+    line-height: calc(16 * var(--rem));
+    font-weight: 400;
+  }
+
+  .mw-footer__form .mw-footer__note {
+    margin: 0 0 calc(12 * var(--rem));
+  }
+
+  .mw-footer__note--success {
+    color: #fff;
+  }
+
+  .mw-footer__note--error {
+    color: #ffb4b4;
+  }
+
+  .mw-footer__contact {
+    margin-top: calc(28 * var(--rem));
+  }
+
+  .mw-footer__contact-row {
+    display: flex;
+    align-items: center;
+    gap: calc(8 * var(--rem));
+    margin: 0 0 calc(8 * var(--rem));
+    color: rgb(255 255 255 / 0.78);
+    font-size: calc(14 * var(--rem));
+    line-height: calc(18 * var(--rem));
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  .mw-footer__contact-row:last-child {
+    margin-bottom: 0;
+  }
+
+  a.mw-footer__contact-row span {
+    text-decoration: underline;
+    text-underline-offset: calc(2 * var(--rem));
+  }
+
+  .mw-footer__contact-icon {
+    width: calc(16 * var(--rem));
+    height: calc(16 * var(--rem));
+    flex-shrink: 0;
+  }
+
+  .mw-footer__bottom {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: calc(16 * var(--rem));
+    margin-top: calc(48 * var(--rem));
+  }
+
+  .mw-footer__social {
+    display: flex;
+    gap: calc(10 * var(--rem));
+  }
+
+  .mw-footer__social a {
+    display: grid;
+    place-items: center;
+    width: calc(28 * var(--rem));
+    height: calc(28 * var(--rem));
+    border: 1px solid rgb(255 255 255 / 0.35);
+    border-radius: 50%;
+    color: #fff;
+  }
+
+  .mw-footer__social svg {
+    width: calc(14 * var(--rem));
+    height: calc(14 * var(--rem));
+    fill: currentColor;
+  }
+
+  .mw-footer__copy {
+    margin: 0;
+    text-align: center;
+    color: rgb(255 255 255 / 0.7);
+    font-size: calc(12 * var(--rem));
+    line-height: calc(16 * var(--rem));
+  }
+
+  .mw-footer__payments {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: calc(6 * var(--rem));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mw-footer__payments svg {
+    height: calc(18 * var(--rem));
+    width: auto;
+  }
+
+  @media (hover: hover) {
+    .mw-footer__links a:hover,
+    a.mw-footer__contact-row:hover {
+      color: #fff;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .mw-footer {
+      padding-top: calc(var(--mw-footer-pad-top-mob, 88) * var(--rem));
+      padding-bottom: calc(var(--mw-footer-pad-bottom-mob, 40) * var(--rem));
+    }
+
+    .mw-footer__shell {
+      width: 100%;
+      padding: 0 calc(40 * var(--rem));
+      box-sizing: border-box;
+    }
+
+    .mw-footer__top,
+    .mw-footer__columns,
+    .mw-footer__bottom {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .mw-footer__columns {
+      gap: 0;
+    }
+
+    .mw-footer__acc {
+      border-bottom: 1px solid rgb(255 255 255 / 0.2);
+    }
+
+    .mw-footer__fold {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.36s ease;
+    }
+
+    .mw-footer__acc.is-open .mw-footer__fold {
+      grid-template-rows: 1fr;
+    }
+
+    .mw-footer__fold > .mw-footer__links {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .mw-footer__heading,
+    .mw-footer__heading:hover,
+    .mw-footer__heading:focus,
+    .mw-footer__heading:active,
+    .mw-footer details[open] > .mw-footer__heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: calc(16 * var(--rem));
+      width: 100%;
+      margin: 0;
+      padding: calc(32 * var(--rem)) 0;
+      font-size: calc(32 * var(--rem));
+      line-height: calc(40 * var(--rem));
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      pointer-events: auto;
+      color: #fff;
+    }
+
+    .mw-footer__heading::after {
+      content: '+';
+      flex: 0 0 auto;
+      font-size: calc(40 * var(--rem));
+      font-weight: 400;
+      line-height: 1;
+      transition: transform 0.28s ease;
+    }
+
+    .mw-footer__acc.is-open > .mw-footer__heading::after,
+    .mw-footer__acc[open] > .mw-footer__heading::after {
+      content: '−';
+    }
+
+    .mw-footer__links {
+      padding: 0;
+      gap: calc(20 * var(--rem));
+      opacity: 0;
+      transform: translateY(calc(-12 * var(--rem)));
+      transition: opacity 0.28s ease, transform 0.36s ease, padding-bottom 0.36s ease;
+    }
+
+    .mw-footer__acc.is-open .mw-footer__links {
+      padding: 0 0 calc(32 * var(--rem));
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mw-footer__fold,
+      .mw-footer__links,
+      .mw-footer__heading::after {
+        transition: none;
+      }
+    }
+
+    .mw-footer__logo-img {
+      width: calc(240 * var(--rem));
+    }
+
+    .mw-footer__news-title,
+    .mw-footer__contact-title {
+      margin-bottom: calc(20 * var(--rem));
+      font-size: calc(32 * var(--rem));
+      line-height: calc(40 * var(--rem));
+    }
+
+    .mw-footer__form,
+    .mw-footer__form-row,
+    .mw-footer__note {
+      max-width: none;
+      width: 100%;
+    }
+
+    .mw-footer__links a,
+    .mw-footer__links a:link,
+    .mw-footer__links a:visited,
+    .mw-footer__links a:hover,
+    .mw-footer__links a:active,
+    .mw-footer details[open] .mw-footer__links a,
+    .mw-footer__contact-row {
+      color: rgb(255 255 255 / 0.82);
+      font-size: calc(28 * var(--rem));
+      line-height: calc(36 * var(--rem));
+    }
+
+    .mw-footer__note,
+    .mw-footer__copy {
+      font-size: calc(24 * var(--rem));
+      line-height: calc(32 * var(--rem));
+    }
+
+    .mw-footer__contact-icon {
+      width: calc(28 * var(--rem));
+      height: calc(28 * var(--rem));
+    }
+
+    .mw-footer input.mw-footer__email {
+      font-size: max(16px, calc(28 * var(--rem)));
+      padding: 0 calc(24 * var(--rem));
+    }
+
+    .mw-footer__submit {
+      min-height: calc(var(--megawheels-button-height-mobile, 80) * var(--rem));
+      padding: 0 calc(28 * var(--rem));
+      font-size: calc(var(--megawheels-button-font-size-mobile, 22) * var(--rem));
+    }
+
+    .mw-footer__social {
+      gap: calc(20 * var(--rem));
+    }
+
+    .mw-footer__social a {
+      width: calc(64 * var(--rem));
+      height: calc(64 * var(--rem));
+    }
+
+    .mw-footer__social svg {
+      width: calc(32 * var(--rem));
+      height: calc(32 * var(--rem));
+    }
+
+    .mw-footer__bottom {
+      justify-items: center;
+      gap: calc(24 * var(--rem));
+      margin-top: calc(48 * var(--rem));
+    }
+
+    .mw-footer__payments {
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: calc(4 * var(--rem));
+      width: 100%;
+    }
+
+    .mw-footer__payments li {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mw-footer__payments svg {
+      height: calc(34 * var(--rem));
+      width: auto;
+      max-width: 100%;
+    }
+  }
+{% endstylesheet %}
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --mw-footer-pad-top: {{ section.settings.padding_top | default: 80, allow_false: true }};
+    --mw-footer-pad-bottom: {{ section.settings.padding_bottom | default: 40, allow_false: true }};
+    --mw-footer-pad-top-mob: {{ section.settings.padding_top_mobile | default: 88, allow_false: true }};
+    --mw-footer-pad-bottom-mob: {{ section.settings.padding_bottom_mobile | default: 40, allow_false: true }};
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "section",
+  "class": "mw-footer-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "shop_heading",
+      "label": "Shop heading",
+      "default": "Shop and Learn"
+    },
+    {
+      "type": "text",
+      "id": "support_heading",
+      "label": "Support heading",
+      "default": "Support"
+    },
+    {
+      "type": "text",
+      "id": "about_heading",
+      "label": "Explore heading",
+      "default": "Explore"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter heading",
+      "default": "Be the first to know!"
+    },
+    {
+      "type": "textarea",
+      "id": "newsletter_text",
+      "label": "Newsletter text",
+      "default": "Subscribe for exclusive offers, new launches, and product news."
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email placeholder",
+      "default": "Enter your email"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Subscribe"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Thanks for subscribing."
+    },
+    {
+      "type": "text",
+      "id": "contact_heading",
+      "label": "Contact heading",
+      "default": "Contact Us"
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Contact email",
+      "default": "support@megawheels.com"
+    },
+    {
+      "type": "text",
+      "id": "contact_hours",
+      "label": "Contact hours",
+      "default": "Mon-Fri 9AM-6PM (PST)"
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "Facebook"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram"
+    },
+    {
+      "type": "url",
+      "id": "youtube_url",
+      "label": "YouTube"
+    },
+    {
+      "type": "url",
+      "id": "tiktok_url",
+      "label": "TikTok"
+    },
+    {
+      "type": "url",
+      "id": "linkedin_url",
+      "label": "LinkedIn"
+    },
+    {
+      "type": "url",
+      "id": "twitter_url",
+      "label": "X"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer"
+    }
+  ]
+}
+{% endschema %}

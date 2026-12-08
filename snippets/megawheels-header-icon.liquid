@@ -1,0 +1,28 @@
+{%- doc -%}
+  Header action icon: uploaded image, or the theme SVG.
+
+  @param {object} [image] - Optional image picker
+  @param {string} fallback - search | cart | account
+{%- enddoc -%}
+
+{%- if image != blank -%}
+  {%- assign icon_h = 48 | divided_by: image.aspect_ratio | round -%}
+  {{
+    image
+    | image_url: width: 48
+    | image_tag:
+      widths: '24, 48',
+      sizes: '24px',
+      width: 48,
+      height: icon_h,
+      alt: '',
+      class: 'header-actions__custom-icon',
+      loading: 'lazy'
+  }}
+{%- elsif fallback == 'search' -%}
+  {{ 'icon-search.svg' | inline_asset_content }}
+{%- elsif fallback == 'cart' -%}
+  {{ 'icon-cart.svg' | inline_asset_content }}
+{%- else -%}
+  {{ 'icon-account.svg' | inline_asset_content }}
+{%- endif -%}

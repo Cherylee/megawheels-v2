@@ -1,0 +1,377 @@
+<div class="megawheels-contact">
+  <div class="megawheels-contact__shell">
+    <div class="megawheels-contact__intro">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="megawheels-contact__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="megawheels-section-title megawheels-contact__title">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="megawheels-contact__text rte">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+
+    <div class="megawheels-contact__form">
+      {% assign form_id = section.id | prepend: 'ContactForm-' %}
+      {%- form 'contact', id: form_id, class: 'megawheels-contact__fields' -%}
+        <input name="contact[id]" type="hidden" value="{{ form_id }}">
+
+        {% liquid
+          assign form_matches = false
+          if form.id == form_id or form.id == blank
+            assign form_matches = true
+          endif
+        %}
+
+        {%- if form.errors and form_matches -%}
+          <div class="megawheels-contact__error" tabindex="-1" autofocus>
+            {{- 'icon-error.svg' | inline_asset_content -}}
+            {{- form.errors.translated_fields.email | capitalize }}
+            {{ form.errors.messages.email }}
+          </div>
+        {%- endif -%}
+
+        {%- if form.posted_successfully? and form_matches -%}
+          <div class="megawheels-contact__success" tabindex="-1" autofocus>
+            {{- 'icon-checkmark.svg' | inline_asset_content -}}
+            {{- 'blocks.contact_form.post_success' | t -}}
+          </div>
+        {%- endif -%}
+
+        <div class="megawheels-contact__row">
+          <div class="megawheels-contact__field">
+            <label class="visually-hidden" for="ContactForm-name-{{ section.id }}">
+              {{ section.settings.name_label | escape }}
+            </label>
+            <input
+              type="text"
+              id="ContactForm-name-{{ section.id }}"
+              class="megawheels-contact__input"
+              name="contact[name]"
+              autocomplete="name"
+              value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+              placeholder="{{ section.settings.name_label | escape }}"
+              required
+            >
+          </div>
+          <div class="megawheels-contact__field">
+            <label class="visually-hidden" for="ContactForm-email-{{ section.id }}">
+              {{ section.settings.email_label | escape }}
+            </label>
+            <input
+              type="email"
+              id="ContactForm-email-{{ section.id }}"
+              class="megawheels-contact__input"
+              name="contact[email]"
+              autocomplete="email"
+              spellcheck="false"
+              autocapitalize="off"
+              value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+              placeholder="{{ section.settings.email_label | escape }}"
+              aria-required="true"
+              {% if form.errors contains 'email' and form_matches %}
+                aria-invalid="true"
+              {% endif %}
+              required
+            >
+          </div>
+        </div>
+
+        <div class="megawheels-contact__field">
+          <label class="visually-hidden" for="ContactForm-product-{{ section.id }}">
+            {{ section.settings.product_label | escape }}
+          </label>
+          <select
+            id="ContactForm-product-{{ section.id }}"
+            class="megawheels-contact__input"
+            name="contact[The product you purchased]"
+            required
+          >
+            <option value="" disabled selected>{{ section.settings.product_label | escape }}</option>
+            {%- assign product_options = section.settings.product_options | newline_to_br | split: '<br />' -%}
+            {%- for option in product_options -%}
+              {%- assign option_label = option | strip -%}
+              {%- if option_label != blank -%}
+                <option value="{{ option_label | escape }}">{{ option_label | escape }}</option>
+              {%- endif -%}
+            {%- endfor -%}
+          </select>
+        </div>
+
+        <div class="megawheels-contact__field">
+          <label class="visually-hidden" for="ContactForm-order-{{ section.id }}">
+            {{ section.settings.order_label | escape }}
+          </label>
+          <input
+            type="text"
+            id="ContactForm-order-{{ section.id }}"
+            class="megawheels-contact__input"
+            name="contact[Your Order ID]"
+            placeholder="{{ section.settings.order_label | escape }}"
+            required
+          >
+        </div>
+
+        <div class="megawheels-contact__field">
+          <label class="visually-hidden" for="ContactForm-body-{{ section.id }}">
+            {{ section.settings.message_label | escape }}
+          </label>
+          <textarea
+            rows="6"
+            id="ContactForm-body-{{ section.id }}"
+            class="megawheels-contact__input megawheels-contact__input--textarea"
+            name="contact[body]"
+            placeholder="{{ section.settings.message_label | escape }}"
+            required
+          >{{- form.body -}}</textarea>
+        </div>
+
+        <button type="submit" class="button">
+          {{ section.settings.button_label | escape }}
+        </button>
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .megawheels-contact {
+    padding-top: calc(var(--megawheels-contact-pad-top, 80) * var(--rem));
+    padding-bottom: calc(var(--megawheels-contact-pad-bottom, 80) * var(--rem));
+  }
+
+  .megawheels-contact__shell {
+    width: calc(1100 * var(--rem));
+    max-width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: calc(48 * var(--rem));
+    align-items: start;
+  }
+
+  .megawheels-contact__eyebrow {
+    margin: 0 0 calc(12 * var(--rem));
+    font-size: calc(14 * var(--rem));
+    line-height: calc(18 * var(--rem));
+    font-weight: 600;
+    color: var(--megawheels-text-primary);
+  }
+
+  .megawheels-contact__title {
+    margin-bottom: calc(48 * var(--rem));
+  }
+
+  .megawheels-contact__text {
+    font-size: calc(14 * var(--rem));
+    line-height: calc(18 * var(--rem));
+    font-weight: 600;
+    color: var(--megawheels-text-primary);
+  }
+
+  .megawheels-contact__text a {
+    color: var(--megawheels-theme-color);
+  }
+
+  .megawheels-contact__fields {
+    display: flex;
+    flex-direction: column;
+    gap: calc(16 * var(--rem));
+  }
+
+  .megawheels-contact__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(16 * var(--rem));
+  }
+
+  .megawheels-contact__input {
+    width: 100%;
+    color: var(--color-input-text);
+    background-color: var(--color-input-background);
+    padding: var(--padding-lg) var(--padding-xl);
+    border-radius: var(--style-border-radius-inputs);
+    border: var(--style-border-width-inputs) solid var(--color-input-border);
+    font-size: calc(14 * var(--rem));
+    line-height: calc(18 * var(--rem));
+  }
+
+  .megawheels-contact__input--textarea {
+    resize: vertical;
+    min-height: calc(140 * var(--rem));
+  }
+
+  .megawheels-contact__error,
+  .megawheels-contact__success {
+    display: flex;
+    align-items: center;
+    gap: calc(8 * var(--rem));
+    font-size: calc(14 * var(--rem));
+    line-height: calc(18 * var(--rem));
+    color: var(--megawheels-text-primary);
+  }
+
+  @media screen and (max-width: 768px) {
+    .megawheels-contact {
+      padding-top: calc(var(--megawheels-contact-pad-top-mob, 88) * var(--rem));
+      padding-bottom: calc(var(--megawheels-contact-pad-bottom-mob, 88) * var(--rem));
+    }
+
+    .megawheels-contact__shell {
+      width: 100%;
+      grid-template-columns: 1fr;
+      padding: 0 calc(40 * var(--rem));
+      box-sizing: border-box;
+      gap: calc(48 * var(--rem));
+    }
+
+    .megawheels-contact__row {
+      grid-template-columns: 1fr;
+    }
+
+    .megawheels-contact__text,
+    .megawheels-contact__eyebrow {
+      font-size: calc(20 * var(--rem));
+      line-height: calc(32 * var(--rem));
+      font-weight: 400;
+    }
+
+    .megawheels-contact__input,
+    .megawheels-contact__input--textarea {
+      font-size: max(16px, calc(22 * var(--rem)));
+    }
+  }
+{% endstylesheet %}
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --megawheels-contact-pad-top: {{ section.settings.padding_top | default: 80, allow_false: true }};
+    --megawheels-contact-pad-bottom: {{ section.settings.padding_bottom | default: 80, allow_false: true }};
+    --megawheels-contact-pad-top-mob: {{ section.settings.padding_top_mobile | default: 88, allow_false: true }};
+    --megawheels-contact-pad-bottom-mob: {{ section.settings.padding_bottom_mobile | default: 88, allow_false: true }};
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Contact",
+  "tag": "section",
+  "class": "megawheels-contact-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Contact Us"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Do you have any question?"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Thanks for visiting our website! If you have any question, feel free to contact us on below form, or through the following mailbox.</p><p>Support: <a href=\"mailto:support@megawheels.com\">support@megawheels.com</a></p>"
+    },
+    {
+      "type": "text",
+      "id": "name_label",
+      "label": "Name label",
+      "default": "Name"
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "label": "Email label",
+      "default": "E-mail"
+    },
+    {
+      "type": "text",
+      "id": "product_label",
+      "label": "Product label",
+      "default": "The product you purchased"
+    },
+    {
+      "type": "textarea",
+      "id": "product_options",
+      "label": "Product options",
+      "info": "One option per line.",
+      "default": "E-scooter\nE-Bike\nDirt Bike"
+    },
+    {
+      "type": "text",
+      "id": "order_label",
+      "label": "Order ID label",
+      "default": "Your Order ID"
+    },
+    {
+      "type": "text",
+      "id": "message_label",
+      "label": "Message label",
+      "default": "Message"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Send message"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact"
+    }
+  ]
+}
+{% endschema %}

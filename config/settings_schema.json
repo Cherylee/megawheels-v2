@@ -66,6 +66,13 @@
           "background": "#ffffff",
           "foreground": "#000000"
         }
+      },
+      {
+        "type": "color",
+        "id": "megawheels_theme_color",
+        "label": "Theme color",
+        "default": "#fed925",
+        "info": "Placeholder. Buttons and menu highlights all read this one color."
       }
     ]
   },

@@ -131,7 +131,13 @@ class HeaderMenu extends Component {
   #startPointerTracking(item, previousItem) {
     if (previousItem) {
       this.#stopPointerTracking(previousItem);
-    } else {
+    }
+
+    // Overlay mega lives outside the native submenu. The safety box covers
+    // sibling nav items and delays hover switches.
+    if (document.getElementById('mw-mega-host')) return;
+
+    if (!previousItem) {
       document.body.addEventListener('pointermove', this.#onPointerMove);
     }
 
@@ -223,6 +229,10 @@ class HeaderMenu extends Component {
       submenu = this.overflowMenu;
     }
 
+    const isOverlayMega = Boolean(
+      submenu?.classList.contains('mw-mega-submenu') || submenu?.querySelector('.mw-mega')
+    );
+
     if (submenu) {
       clearTimeout(this.#hoverDispatchTimer);
       this.#hoverDispatchTimer = undefined;
@@ -241,30 +251,32 @@ class HeaderMenu extends Component {
       // Mark submenu as active for content-visibility optimization
       submenu.dataset.active = '';
 
-      // Cleanup any existing mutation observer from previous menu activations
-      this.#cleanupMutationObserver();
+      if (!isOverlayMega) {
+        // Cleanup any existing mutation observer from previous menu activations
+        this.#cleanupMutationObserver();
 
-      // Monitor DOM mutations to catch deferred content injection (from section hydration)
-      this.#submenuMutationObserver = new MutationObserver(() => {
-        requestAnimationFrame(() => {
-          // Double requestAnimationFrame to ensure the height is properly calculated and not defaulting to the contain-intrinsic-size
+        // Monitor DOM mutations to catch deferred content injection (from section hydration)
+        this.#submenuMutationObserver = new MutationObserver(() => {
           requestAnimationFrame(() => {
-            if (submenu.offsetHeight > 0) {
-              this.headerComponent?.style.setProperty('--submenu-height', `${submenu.offsetHeight}px`);
-              this.#cleanupMutationObserver();
-            }
+            // Double requestAnimationFrame to ensure the height is properly calculated and not defaulting to the contain-intrinsic-size
+            requestAnimationFrame(() => {
+              if (submenu.offsetHeight > 0) {
+                this.headerComponent?.style.setProperty('--submenu-height', `${submenu.offsetHeight}px`);
+                this.#cleanupMutationObserver();
+              }
+            });
           });
         });
-      });
-      this.#submenuMutationObserver.observe(submenu, { childList: true, subtree: true });
+        this.#submenuMutationObserver.observe(submenu, { childList: true, subtree: true });
 
-      // Auto-disconnect after 500ms to prevent memory leaks
-      setTimeout(() => {
-        this.#cleanupMutationObserver();
-      }, 500);
+        // Auto-disconnect after 500ms to prevent memory leaks
+        setTimeout(() => {
+          this.#cleanupMutationObserver();
+        }, 500);
+      }
     }
 
-    let finalHeight = submenu?.offsetHeight || 0;
+    let finalHeight = isOverlayMega ? 0 : submenu?.offsetHeight || 0;
 
     // For overflow menu, the height needs to be either content of the submenu or the total height of the menu list links
     if (!isDefaultSlot) {
@@ -281,6 +293,10 @@ class HeaderMenu extends Component {
 
     if (!submenu) {
       // If there is no content to open, don't try to open it
+      finalHeight = 0;
+    }
+
+    if (isOverlayMega) {
       finalHeight = 0;
     }
 

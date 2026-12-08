@@ -105,47 +105,14 @@
             href="{{ link.url }}"
             data-skip-node-update="true"
             class="menu-list__link{% if link.active %} menu-list__link--active{% endif %}"
-            {%- if link.links != blank -%}
-              aria-controls="submenu-{{ forloop.index }}"
-              aria-haspopup="true"
-              aria-expanded="false"
-            {%- endif -%}
+            data-mw-menu="{{ link.title | downcase | strip | escape }}"
             {% if link.current %}
               aria-current="page"
             {% endif %}
             ref="menuitem"
           >
-            <span class="menu-list__link-title">{{- link.title -}}</span>
+            <span class="menu-list__link-title"><span class="menu-list__link-label">{{- link.title -}}</span></span>
           </a>
-          {%- if link.links != blank -%}
-            <div class="menu-list__submenu{{ background_color_classes }}" ref="submenu[]">
-              <div
-                id="submenu-{{ forloop.index }}"
-                class="menu-list__submenu-inner"
-                style="{% render 'submenu-font-styles', settings: block_settings %}"
-              >
-                {% assign list_id = 'MegaMenuList-' | append: forloop.index %}
-                <div class="mega-menu section section--full-width-margin section--{{ section.settings.section_width }}">
-                  <div
-                    class="mega-menu__grid"
-                    data-menu-grid-id="{{ list_id }}"
-                  >
-                    {% render 'mega-menu-list',
-                      parent_link: link,
-                      id: list_id,
-                      section: section,
-                      grid_columns_count: 6,
-                      grid_columns_count_tablet: 4,
-                      grid_columns_count_collection_images: 8,
-                      menu_content_type: menu_content_type,
-                      content_aspect_ratio: ratio,
-                      image_border_radius: image_border_radius
-                    %}
-                  </div>
-                </div>
-              </div>
-            </div>
-          {%- endif -%}
         </li>
       {% endfor %}
       <li
@@ -164,7 +131,7 @@
           aria-expanded="false"
           ref="menuitem"
         >
-          <span class="menu-list__link-title">{{ 'actions.more' | t }}</span>
+          <span class="menu-list__link-title"><span class="menu-list__link-label">{{ 'actions.more' | t }}</span></span>
         </button>
       </li>
     {% endcapture %}
@@ -315,10 +282,11 @@
       height: var(--box-height);
       left: 0;
       right: 0;
+      pointer-events: none;
     }
 
     &[data-safety-box='true']::after {
-      display: block;
+      display: none;
     }
 
     &:hover,
@@ -515,6 +483,494 @@
     overflow-x: hidden;
     scrollbar-width: thin;
     scrollbar-color: rgb(var(--color-foreground-rgb) / var(--opacity-40)) transparent;
+  }
+
+  .header-menu .menu-list {
+    --menu-top-level-font-size: calc(14 * var(--rem));
+    --menu-top-level-font-size-desktop: calc(14 * var(--rem));
+    --menu-top-level-font-line-height: calc(18 * var(--rem));
+  }
+
+  .header-menu .menu-list__link {
+    font-size: calc(14 * var(--rem));
+    line-height: calc(18 * var(--rem));
+  }
+
+  @media screen and (min-width: 750px) {
+    .header-menu .menu-list__link {
+      font-size: calc(14 * var(--rem));
+    }
+  }
+
+  .header-menu .menu-list__link-title {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(6 * var(--rem));
+  }
+
+  .header-menu .menu-list__link-label {
+    position: relative;
+    display: inline-block;
+  }
+
+  .header-menu .menu-list__link-label::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.3s cubic-bezier(0.7, 0, 0.3, 1);
+  }
+
+  .header-menu .menu-list__link[aria-haspopup='true'] .menu-list__link-title::after {
+    content: '';
+    width: calc(7 * var(--rem));
+    height: calc(7 * var(--rem));
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(calc(-2 * var(--rem))) rotate(45deg);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .header-menu .menu-list__link[aria-haspopup='true'][aria-expanded='true'] .menu-list__link-title::after,
+  .header-menu .menu-list__link[aria-haspopup='true'].is-mega-open .menu-list__link-title::after {
+    border-color: var(--megawheels-theme-color);
+    transform: translateY(calc(1 * var(--rem))) rotate(-135deg);
+  }
+
+  .header-menu .menu-list__link[aria-expanded='true'] .menu-list__link-label::after,
+  .header-menu .menu-list__link.is-mega-open .menu-list__link-label::after,
+  .header-menu .menu-list__link--active .menu-list__link-label::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  @media (hover: hover) {
+    .header-menu .menu-list__link:hover .menu-list__link-label::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    .header-menu .menu-list__link[aria-haspopup='true']:hover .menu-list__link-title::after {
+      border-color: var(--megawheels-theme-color);
+      transform: translateY(calc(1 * var(--rem))) rotate(-135deg);
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .header-menu .menu-list {
+      --menu-top-level-font-size: calc(20 * var(--rem));
+      --menu-top-level-font-size-desktop: calc(20 * var(--rem));
+      --menu-top-level-font-line-height: calc(32 * var(--rem));
+    }
+  }
+
+  .header-menu .menu-list__list-item:not([slot='overflow']):has(.mw-mega-submenu) {
+    position: static;
+  }
+
+  .header-menu .menu-list__list-item:not([slot='overflow']) > .mw-mega-submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: auto;
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    clip-path: none;
+    padding-inline: 0;
+    content-visibility: visible;
+    contain-intrinsic-size: unset;
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.12);
+    background: #fff;
+    transition: none;
+    z-index: var(--layer-header-menu);
+  }
+
+  .header-menu .mw-mega-submenu .menu-list__submenu-inner {
+    transform: none;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    opacity: 1;
+    scrollbar-width: auto;
+    display: block;
+  }
+
+  .header:has(.mw-mega) .header__underlay-open {
+    height: var(--header-height);
+    background: transparent;
+  }
+
+  .header:has(.mw-mega) .header__underlay-open::after {
+    clip-path: none;
+    box-shadow: none;
+    content: none;
+  }
+
+  .mw-mega {
+    width: 100%;
+    padding: calc(24 * var(--rem)) 0 calc(22 * var(--rem));
+    background: #fff;
+  }
+
+  .mw-mega__shell {
+    width: calc(1200 * var(--rem));
+    max-width: 100%;
+    margin: 0 auto;
+    display: grid;
+    align-items: stretch;
+  }
+
+  .mw-mega--promo .mw-mega__shell {
+    grid-template-columns: minmax(0, 1fr) calc(228 * var(--rem));
+    gap: calc(28 * var(--rem));
+  }
+
+  .mw-mega__main {
+    display: grid;
+    grid-template-columns: calc(220 * var(--rem)) minmax(0, 1fr);
+    column-gap: calc(28 * var(--rem));
+    min-height: calc(280 * var(--rem));
+    align-items: start;
+  }
+
+  .mw-mega__nav {
+    display: flex;
+    flex-direction: column;
+    align-self: start;
+  }
+
+  .mw-mega__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: calc(10 * var(--rem));
+    box-sizing: border-box;
+    height: calc(36 * var(--rem));
+    min-height: calc(36 * var(--rem));
+    max-height: calc(36 * var(--rem));
+    padding: 0 0 0 calc(16 * var(--rem));
+    color: var(--megawheels-text-primary);
+    font-size: calc(14 * var(--rem));
+    line-height: calc(18 * var(--rem));
+    font-weight: 400;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .mw-mega__link span {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transition: transform 0.2s ease;
+  }
+
+  .mw-mega__link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 2px;
+    height: calc(16 * var(--rem));
+    background: var(--megawheels-theme-color);
+    transform: translateY(-50%) scaleY(0);
+    transform-origin: center;
+    transition: transform 0.2s ease;
+  }
+
+  .mw-mega__link::after {
+    content: '';
+    flex: 0 0 auto;
+    width: calc(6 * var(--rem));
+    height: calc(6 * var(--rem));
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .mw-mega__link.is-active {
+    color: var(--megawheels-theme-color);
+  }
+
+  .mw-mega__link.is-active::before {
+    transform: translateY(-50%) scaleY(1);
+  }
+
+  .mw-mega__link.is-active::after {
+    transform: rotate(45deg) translateX(calc(3 * var(--rem)));
+  }
+
+  @media (hover: hover) {
+    .mw-mega__link:hover {
+      color: var(--megawheels-theme-color);
+    }
+
+    .mw-mega__link:hover span {
+      transform: translateX(calc(4 * var(--rem)));
+    }
+
+    .mw-mega__link:hover::after {
+      transform: rotate(45deg) translateX(calc(3 * var(--rem)));
+    }
+  }
+
+  .mw-mega__stage {
+    position: relative;
+    min-height: calc(280 * var(--rem));
+  }
+
+  .mw-mega__panel {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(16 * var(--rem));
+    width: 100%;
+    min-height: calc(280 * var(--rem));
+  }
+
+  .mw-mega__panel.is-active {
+    display: flex;
+  }
+
+  .mw-mega__cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 2.1%, calc(24 * var(--rem)));
+    width: 100%;
+  }
+
+  .mw-mega__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    color: var(--megawheels-text-primary);
+    text-decoration: none;
+    text-align: center;
+    background: #fff;
+  }
+
+  .mw-mega__media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1;
+    background: #fff;
+  }
+
+  .mw-mega__img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .mw-mega__card-title {
+    display: block;
+    margin-top: calc(8 * var(--rem));
+    font-size: calc(14 * var(--rem));
+    line-height: calc(18 * var(--rem));
+    font-weight: 400;
+  }
+
+  .mw-mega__card-sub {
+    display: block;
+    margin-top: calc(4 * var(--rem));
+    font-size: calc(14 * var(--rem));
+    line-height: 1.4;
+    font-weight: 400;
+    color: var(--megawheels-text-muted);
+  }
+
+  .mw-mega__view-all {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: calc(150 * var(--rem));
+    height: calc(44 * var(--rem));
+    margin-top: calc(12 * var(--rem));
+    padding: 0 calc(32 * var(--rem));
+    border-radius: calc(4 * var(--rem));
+    background: var(--megawheels-theme-color);
+    color: #111;
+    font-size: calc(15 * var(--rem));
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  .mw-mega__promo {
+    position: relative;
+    display: block;
+    min-height: calc(320 * var(--rem));
+    overflow: hidden;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .mw-mega__promo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+  }
+
+  .mw-mega__promo-copy {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(8 * var(--rem));
+    padding: calc(28 * var(--rem)) calc(16 * var(--rem));
+    text-align: center;
+  }
+
+  .mw-mega__promo-heading {
+    font-size: calc(22 * var(--rem));
+    line-height: 1.2;
+    font-weight: 700;
+  }
+
+  .mw-mega__promo-text {
+    font-size: calc(14 * var(--rem));
+    line-height: calc(18 * var(--rem));
+    font-weight: 500;
+  }
+
+  .mw-mega__promo-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(var(--megawheels-button-height, 40) * var(--rem));
+    padding: 0 calc(18 * var(--rem));
+    border-radius: var(--buttons-radius, calc(40 * var(--rem)));
+    background: var(--megawheels-theme-color);
+    color: #111;
+    font-size: calc(var(--megawheels-button-font-size, 14) * var(--rem));
+    font-weight: var(--megawheels-button-font-weight, 600);
+  }
+
+  @media screen and (max-width: 768px) {
+    .mw-mega,
+    .mw-mega--promo .mw-mega__shell,
+    .mw-mega__main {
+      display: block;
+    }
+
+    .mw-mega__shell {
+      width: 100%;
+      padding: 0 calc(40 * var(--rem));
+      box-sizing: border-box;
+    }
+
+    .mw-mega__nav {
+      margin-bottom: calc(24 * var(--rem));
+    }
+
+    .mw-mega__link {
+      height: calc(48 * var(--rem));
+      min-height: calc(48 * var(--rem));
+      max-height: calc(48 * var(--rem));
+      font-size: calc(20 * var(--rem));
+      line-height: calc(28 * var(--rem));
+    }
+
+    .mw-mega__cards {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .menu-drawer {
+    --menu-top-level-font-size: calc(28 * var(--rem));
+    --menu-top-level-font-line-height: calc(36 * var(--rem));
+    --menu-parent-font-size: calc(28 * var(--rem));
+    --menu-parent-font-line-height: calc(36 * var(--rem));
+  }
+
+  .menu-drawer__featured-content {
+    display: none !important;
+  }
+
+  .menu-drawer .menu-drawer__menu-item--mainlist,
+  .menu-drawer .menu-drawer__menu-item--parent {
+    font-size: calc(28 * var(--rem));
+    line-height: calc(36 * var(--rem));
+    font-weight: 600;
+  }
+
+  .menu-drawer .mw-drawer-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(24 * var(--rem));
+    width: 100%;
+    margin: 0;
+    padding-block: calc(16 * var(--rem));
+    list-style: none;
+  }
+
+  .menu-drawer .mw-drawer-card-item {
+    display: block;
+    min-height: auto;
+    width: 100%;
+    margin: 0;
+  }
+
+  .menu-drawer .mw-drawer-card-item .mw-mega__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(12 * var(--rem));
+    width: 100%;
+    text-align: center;
+    padding: 0;
+    background: transparent;
+  }
+
+  .menu-drawer .mw-drawer-card-item .mw-mega__media {
+    width: 100%;
+    aspect-ratio: 1;
+    flex: none;
+  }
+
+  .menu-drawer .mw-drawer-card-item .mw-mega__img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .menu-drawer .mw-drawer-card-item .mw-mega__card-title {
+    margin-top: 0;
+    font-size: calc(20 * var(--rem));
+    line-height: calc(28 * var(--rem));
+    font-weight: 600;
+  }
+
+  .menu-drawer .mw-drawer-card-item .mw-mega__card-sub {
+    font-size: calc(18 * var(--rem));
+    line-height: calc(24 * var(--rem));
+  }
+
+  .menu-drawer .mw-drawer-view-all-item {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    min-height: auto;
+    margin: 0;
+  }
+
+  .menu-drawer .mw-drawer-view-all {
+    margin: calc(8 * var(--rem)) 0 calc(16 * var(--rem));
   }
 
   .mega-menu__link {

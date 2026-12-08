@@ -519,6 +519,8 @@
                             assign featured_products_collection = null | sort
                           endif
                         -%}
+                        {%- assign featured_collections = nil -%}
+                        {%- assign featured_products_collection = nil -%}
 
                         {% if featured_collections.size > 0 or featured_products_collection.products_count > 0 %}
                           <div
@@ -727,6 +729,8 @@
           endfor
         endif
       -%}
+      {%- assign top_level_featured_collections = nil -%}
+      {%- assign top_level_featured_products_collection = nil -%}
       {% if top_level_featured_collections.size > 0 or top_level_featured_products_collection.products_count > 0 %}
         <div
           class="menu-drawer__featured-content"

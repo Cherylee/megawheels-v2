@@ -1,31 +1,137 @@
 
-
 {% liquid
   if section.settings.background_color != blank
     render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
   endif
+
+  assign pad_top = section.settings['padding-block-start'] | default: 80, allow_false: true
+  assign pad_bottom = section.settings['padding-block-end'] | default: 80, allow_false: true
+  assign pad_top_m = section.settings.padding_top_mobile | default: 88, allow_false: true
+  assign pad_bottom_m = section.settings.padding_bottom_mobile | default: 88, allow_false: true
+  assign gap = section.settings.gap | default: 32, allow_false: true
 %}
 
 <div
   class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
 ></div>
-<div class="section page-width-content{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}">
-  <div
-    class="
-      spacing-style
-      layout-panel-flex
-      layout-panel-flex--column
-      section-content-wrapper
-      mobile-column
-    "
-    style="
-      {% render 'layout-panel-style', settings: section.settings %}
-      {% render 'spacing-style', settings: section.settings %}
-    "
-  >
+<div class="mw-page{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}">
+  <div class="mw-page__shell">
     {% content_for 'blocks' %}
   </div>
 </div>
+
+{% stylesheet %}
+  .mw-page {
+    padding-top: calc(var(--mw-page-pad-top, 80) * var(--rem));
+    padding-bottom: calc(var(--mw-page-pad-bottom, 80) * var(--rem));
+  }
+
+  .mw-page__shell {
+    width: calc(1100 * var(--rem));
+    max-width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--mw-page-gap, 32) * var(--rem));
+  }
+
+  .mw-page .text-block {
+    width: 100%;
+    max-width: none;
+  }
+
+  .mw-page .text-block :is(h1, h2, .h1, .h2) {
+    margin: 0;
+    font-size: var(--megawheels-section-title-size);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--megawheels-text-primary);
+  }
+
+  .mw-page .page-content,
+  .mw-page .page-content.rte,
+  .mw-page .rte {
+    width: 100%;
+    max-width: none;
+    color: var(--megawheels-text-primary);
+    font-size: calc(14 * var(--rem));
+    line-height: calc(18 * var(--rem));
+    font-weight: 400;
+  }
+
+  .mw-page .page-content :is(h2, h3) {
+    margin: calc(32 * var(--rem)) 0 calc(16 * var(--rem));
+    font-size: calc(18 * var(--rem));
+    line-height: calc(22 * var(--rem));
+    font-weight: 700;
+    color: var(--megawheels-text-primary);
+  }
+
+  .mw-page .page-content :is(p, ul, ol) {
+    margin: 0 0 calc(16 * var(--rem));
+  }
+
+  .mw-page .page-content a {
+    color: var(--megawheels-text-primary);
+    text-decoration: underline;
+    text-underline-offset: calc(2 * var(--rem));
+  }
+
+  .mw-page .page-content img {
+    display: block;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+  }
+
+  .mw-page .page-content iframe,
+  .mw-page .page-content video {
+    max-width: 100%;
+  }
+
+  @media (hover: hover) {
+    .mw-page .page-content a:hover {
+      color: var(--megawheels-theme-color);
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .mw-page {
+      padding-top: calc(var(--mw-page-pad-top-m, 88) * var(--rem));
+      padding-bottom: calc(var(--mw-page-pad-bottom-m, 88) * var(--rem));
+    }
+
+    .mw-page__shell {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0 calc(40 * var(--rem));
+      box-sizing: border-box;
+    }
+
+    .mw-page .page-content,
+    .mw-page .page-content.rte,
+    .mw-page .rte {
+      font-size: calc(20 * var(--rem));
+      line-height: calc(32 * var(--rem));
+    }
+
+    .mw-page .page-content :is(h2, h3) {
+      font-size: calc(28 * var(--rem));
+      line-height: calc(36 * var(--rem));
+    }
+  }
+{% endstylesheet %}
+
+{% style %}
+  #shopify-section-{{ section.id }} {
+    --mw-page-pad-top: {{ pad_top }};
+    --mw-page-pad-bottom: {{ pad_bottom }};
+    --mw-page-pad-top-m: {{ pad_top_m }};
+    --mw-page-pad-bottom-m: {{ pad_bottom_m }};
+    --mw-page-gap: {{ gap }};
+  }
+{% endstyle %}
 
 {% schema %}
 {
@@ -87,7 +193,7 @@
       "max": 100,
       "step": 1,
       "unit": "px",
-      "default": 0
+      "default": 80
     },
     {
       "type": "range",
@@ -97,7 +203,27 @@
       "max": 100,
       "step": 1,
       "unit": "px",
-      "default": 0
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 88
     }
   ]
 }

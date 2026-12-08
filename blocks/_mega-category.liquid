@@ -1,0 +1,203 @@
+{%- if mw_part != 'promo' -%}
+  {%- assign item_key = block.settings.menu_item | downcase | strip -%}
+  {%- assign match_title = target_menu | downcase | strip -%}
+  {%- if target_menu == blank or item_key == match_title -%}
+    <div class="mw-mega__row" data-menu-item="{{ item_key | escape }}" {{ block.shopify_attributes }}>
+      <a class="mw-mega__link" href="{{ block.settings.link | default: '#' }}">
+        <span>{{ block.settings.title | escape }}</span>
+      </a>
+      <div class="mw-mega__panel">
+        <div class="mw-mega__cards">
+          {%- for i in (1..3) -%}
+            {%- liquid
+              assign slot_product = nil
+              assign slot_image = nil
+              assign slot_title = nil
+              assign slot_subtitle = nil
+              assign slot_link = nil
+              case i
+                when 1
+                  assign slot_product = block.settings.product_1
+                  assign slot_image = block.settings.card_1_image
+                  assign slot_title = block.settings.card_1_title
+                  assign slot_subtitle = block.settings.card_1_subtitle
+                  assign slot_link = block.settings.card_1_link
+                when 2
+                  assign slot_product = block.settings.product_2
+                  assign slot_image = block.settings.card_2_image
+                  assign slot_title = block.settings.card_2_title
+                  assign slot_subtitle = block.settings.card_2_subtitle
+                  assign slot_link = block.settings.card_2_link
+                when 3
+                  assign slot_product = block.settings.product_3
+                  assign slot_image = block.settings.card_3_image
+                  assign slot_title = block.settings.card_3_title
+                  assign slot_subtitle = block.settings.card_3_subtitle
+                  assign slot_link = block.settings.card_3_link
+              endcase
+              assign card_url = slot_link
+              assign card_heading = slot_title
+              assign card_image = slot_image
+              if card_url == blank and slot_product != blank
+                assign card_url = slot_product.url
+              endif
+              if card_heading == blank and slot_product != blank
+                assign card_heading = slot_product.title
+              endif
+              if card_image == blank and slot_product != blank
+                assign card_image = slot_product.featured_image
+              endif
+            -%}
+            {%- if card_url != blank and card_heading != blank or card_url != blank and card_image != blank -%}
+              <a class="mw-mega__card" href="{{ card_url }}">
+                <span class="mw-mega__media">
+                  {%- if card_image != blank -%}
+                    {%- assign card_alt = card_image.alt | default: card_heading -%}
+                    {%- assign card_height = 900 | divided_by: card_image.aspect_ratio | round -%}
+                    {{
+                      card_image
+                      | image_url: width: 900
+                      | image_tag:
+                        widths: '400, 600, 800, 900',
+                        sizes: '(max-width: 768px) 84vw, 420px',
+                        width: 900,
+                        height: card_height,
+                        loading: 'lazy',
+                        alt: card_alt,
+                        class: 'mw-mega__img'
+                    }}
+                  {%- endif -%}
+                </span>
+                {%- if card_heading != blank -%}
+                  <span class="mw-mega__card-title">{{ card_heading | escape }}</span>
+                {%- endif -%}
+                {%- if slot_subtitle != blank -%}
+                  <span class="mw-mega__card-sub">{{ slot_subtitle | escape }}</span>
+                {%- endif -%}
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        {%- if block.settings.link != blank -%}
+          <a class="mw-mega__view-all" href="{{ block.settings.link }}">{{ view_all_label | default: 'View All' | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Category",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "menu_item",
+      "label": "Menu item",
+      "info": "Must match the top-level menu label, e.g. Electric Scooter"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Products in this category"
+    },
+    {
+      "type": "header",
+      "content": "Card 1"
+    },
+    {
+      "type": "product",
+      "id": "product_1",
+      "label": "Product"
+    },
+    {
+      "type": "image_picker",
+      "id": "card_1_image",
+      "label": "Custom image"
+    },
+    {
+      "type": "text",
+      "id": "card_1_title",
+      "label": "Custom title"
+    },
+    {
+      "type": "text",
+      "id": "card_1_subtitle",
+      "label": "Custom subtitle"
+    },
+    {
+      "type": "url",
+      "id": "card_1_link",
+      "label": "Custom link"
+    },
+    {
+      "type": "header",
+      "content": "Card 2"
+    },
+    {
+      "type": "product",
+      "id": "product_2",
+      "label": "Product"
+    },
+    {
+      "type": "image_picker",
+      "id": "card_2_image",
+      "label": "Custom image"
+    },
+    {
+      "type": "text",
+      "id": "card_2_title",
+      "label": "Custom title"
+    },
+    {
+      "type": "text",
+      "id": "card_2_subtitle",
+      "label": "Custom subtitle"
+    },
+    {
+      "type": "url",
+      "id": "card_2_link",
+      "label": "Custom link"
+    },
+    {
+      "type": "header",
+      "content": "Card 3"
+    },
+    {
+      "type": "product",
+      "id": "product_3",
+      "label": "Product"
+    },
+    {
+      "type": "image_picker",
+      "id": "card_3_image",
+      "label": "Custom image"
+    },
+    {
+      "type": "text",
+      "id": "card_3_title",
+      "label": "Custom title"
+    },
+    {
+      "type": "text",
+      "id": "card_3_subtitle",
+      "label": "Custom subtitle"
+    },
+    {
+      "type": "url",
+      "id": "card_3_link",
+      "label": "Custom link"
+    }
+  ]
+}
+{% endschema %}
