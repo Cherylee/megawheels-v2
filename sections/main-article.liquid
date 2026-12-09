@@ -1,0 +1,569 @@
+{%- liquid
+  assign share_url = request.origin | append: article.url
+  assign show_image = section.settings.show_featured_image
+  if article.image == blank
+    assign show_image = false
+  endif
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #Article-{{ section.id }} {
+    min-width: 0;
+    max-width: 100%;
+    padding-top: calc({{ section.settings.padding_top | default: 80, allow_false: true }} * var(--rem));
+    padding-bottom: calc({{ section.settings.padding_bottom | default: 80, allow_false: true }} * var(--rem));
+    overflow-x: clip;
+    background: #ffffff;
+    color: var(--megawheels-text-primary);
+  }
+
+  #Article-{{ section.id }} .article-template__shell {
+    width: calc(1100 * var(--rem));
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
+  #Article-{{ section.id }} .article-template__header {
+    margin-bottom: calc(28 * var(--rem));
+  }
+
+  #Article-{{ section.id }} .article-template__title {
+    margin: 0;
+    color: var(--megawheels-text-primary);
+    font-size: calc(32 * var(--rem));
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  #Article-{{ section.id }} .article-template__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(8 * var(--rem)) calc(16 * var(--rem));
+    margin-top: calc(12 * var(--rem));
+    color: var(--megawheels-text-muted);
+    font-size: calc(12 * var(--rem));
+    font-weight: 400;
+    line-height: calc(16 * var(--rem));
+  }
+
+  #Article-{{ section.id }} .article-template__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(8 * var(--rem));
+    margin-top: calc(16 * var(--rem));
+  }
+
+  #Article-{{ section.id }} .article-template__tag {
+    display: inline-flex;
+    align-items: center;
+    padding: calc(4 * var(--rem)) calc(12 * var(--rem));
+    border: 1px solid #eeeeee;
+    border-radius: calc(40 * var(--rem));
+    color: var(--megawheels-text-primary);
+    font-size: calc(12 * var(--rem));
+    font-weight: 600;
+    line-height: calc(16 * var(--rem));
+    text-decoration: none;
+  }
+
+  #Article-{{ section.id }} .article-template__media {
+    margin: 0 0 calc(32 * var(--rem));
+    overflow: hidden;
+    border-radius: calc(16 * var(--rem));
+    background: #f2f2f2;
+  }
+
+  #Article-{{ section.id }} .article-template__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  #Article-{{ section.id }} .article-template__content {
+    max-width: 100%;
+    min-width: 0;
+    color: var(--megawheels-text-primary);
+    font-size: calc(14 * var(--rem));
+    font-weight: 400;
+    line-height: calc(22 * var(--rem));
+  }
+
+  #Article-{{ section.id }} .article-template__content > *:first-child {
+    margin-top: 0;
+  }
+
+  #Article-{{ section.id }} .article-template__content > *:last-child {
+    margin-bottom: 0;
+  }
+
+  #Article-{{ section.id }} .article-template__content :is(h1, h2, h3, h4, h5, h6) {
+    margin: calc(32 * var(--rem)) 0 calc(12 * var(--rem));
+    color: var(--megawheels-text-primary);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  #Article-{{ section.id }} .article-template__content :is(h1, h2, h3, h4, h5, h6) * {
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: inherit;
+  }
+
+  #Article-{{ section.id }} .article-template__content h1 {
+    font-size: calc(22 * var(--rem));
+    line-height: calc(28 * var(--rem));
+  }
+
+  #Article-{{ section.id }} .article-template__content h2 {
+    font-size: calc(18 * var(--rem));
+    line-height: calc(24 * var(--rem));
+  }
+
+  #Article-{{ section.id }} .article-template__content :is(h3, h4, h5, h6) {
+    font-size: calc(16 * var(--rem));
+    line-height: calc(22 * var(--rem));
+  }
+
+  #Article-{{ section.id }} .article-template__content p,
+  #Article-{{ section.id }} .article-template__content li {
+    margin: 0 0 calc(16 * var(--rem));
+  }
+
+  #Article-{{ section.id }} .article-template__content ul,
+  #Article-{{ section.id }} .article-template__content ol {
+    margin: 0 0 calc(16 * var(--rem));
+    padding-left: calc(20 * var(--rem));
+  }
+
+  #Article-{{ section.id }} .article-template__content a {
+    color: var(--megawheels-theme-color);
+  }
+
+  #Article-{{ section.id }} .article-template__content img,
+  #Article-{{ section.id }} .article-template__content video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: calc(24 * var(--rem)) 0;
+    border: 0;
+    border-radius: calc(16 * var(--rem));
+  }
+
+  #Article-{{ section.id }} .article-template__content iframe {
+    width: 100%;
+    max-width: 100%;
+    margin: calc(24 * var(--rem)) 0;
+    border: 0;
+    border-radius: calc(16 * var(--rem));
+  }
+
+  #Article-{{ section.id }} .article-template__content table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: calc(24 * var(--rem)) 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #Article-{{ section.id }} .article-template__content th,
+  #Article-{{ section.id }} .article-template__content td {
+    padding: calc(10 * var(--rem)) calc(12 * var(--rem));
+    border: 1px solid #e5e5e5;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  #Article-{{ section.id }} .article-template__content blockquote {
+    margin: calc(24 * var(--rem)) 0;
+    padding-left: calc(16 * var(--rem));
+    border-left: calc(3 * var(--rem)) solid var(--megawheels-theme-color);
+  }
+
+  #Article-{{ section.id }} .article-template__share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(12 * var(--rem));
+    margin: calc(32 * var(--rem)) 0 0;
+  }
+
+  #Article-{{ section.id }} .article-template__share-label {
+    flex: 0 0 auto;
+    font-size: calc(14 * var(--rem));
+    font-weight: 600;
+    line-height: calc(18 * var(--rem));
+  }
+
+  #Article-{{ section.id }} .article-template__share-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(12 * var(--rem));
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  #Article-{{ section.id }} .article-template__share-link,
+  #Article-{{ section.id }} .article-template__copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-height: calc(36 * var(--rem));
+    padding: 0 calc(14 * var(--rem));
+    border: 1px solid var(--megawheels-theme-color);
+    border-radius: var(--buttons-radius, calc(40 * var(--rem)));
+    background: #ffffff;
+    color: var(--megawheels-theme-color);
+    font-size: calc(14 * var(--rem));
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  #Article-{{ section.id }} .article-template__back {
+    margin-top: calc(48 * var(--rem));
+  }
+
+  #Article-{{ section.id }} .article-template__link {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(8 * var(--rem));
+    color: var(--megawheels-text-primary);
+    font-size: calc(14 * var(--rem));
+    font-weight: 600;
+    line-height: calc(18 * var(--rem));
+    text-decoration: none;
+  }
+
+  #Article-{{ section.id }} .article-template__link .svg-wrapper {
+    display: flex;
+    width: calc(14 * var(--rem));
+    height: calc(14 * var(--rem));
+    transform: rotate(180deg);
+  }
+
+  #Article-{{ section.id }} .article-template__comments {
+    display: flex;
+    flex-direction: column;
+    gap: calc(32 * var(--rem));
+    margin-top: calc(80 * var(--rem));
+  }
+
+  #Article-{{ section.id }} .article-template__comments-title {
+    margin: 0;
+    font-size: calc(18 * var(--rem));
+    font-weight: 700;
+    line-height: calc(24 * var(--rem));
+  }
+
+  @media (hover: hover) {
+    #Article-{{ section.id }} .article-template__tag:hover,
+    #Article-{{ section.id }} .article-template__share-link:hover,
+    #Article-{{ section.id }} .article-template__copy:hover {
+      background: var(--megawheels-theme-color);
+      color: #ffffff;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    #Article-{{ section.id }} {
+      padding-top: calc({{ section.settings.padding_top_mobile | default: 88, allow_false: true }} * var(--rem));
+      padding-bottom: calc({{ section.settings.padding_bottom_mobile | default: 88, allow_false: true }} * var(--rem));
+    }
+
+    #Article-{{ section.id }} .article-template__shell {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0 calc(40 * var(--rem));
+      box-sizing: border-box;
+    }
+
+    #Article-{{ section.id }} .article-template__title {
+      font-size: calc(40 * var(--rem));
+      line-height: 1.3;
+    }
+
+    #Article-{{ section.id }} .article-template__meta,
+    #Article-{{ section.id }} .article-template__tag {
+      font-size: calc(20 * var(--rem));
+      line-height: calc(32 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .article-template__tags {
+      gap: calc(12 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .article-template__content {
+      font-size: calc(20 * var(--rem));
+      line-height: calc(32 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .article-template__content h1 {
+      font-size: calc(32 * var(--rem));
+      line-height: calc(40 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .article-template__content h2 {
+      font-size: calc(28 * var(--rem));
+      line-height: calc(36 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .article-template__content :is(h3, h4, h5, h6) {
+      font-size: calc(24 * var(--rem));
+      line-height: calc(32 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .article-template__comments-title {
+      font-size: calc(32 * var(--rem));
+      line-height: calc(40 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .article-template__share-label,
+    #Article-{{ section.id }} .article-template__link {
+      font-size: calc(22 * var(--rem));
+      line-height: calc(32 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .article-template__share-link,
+    #Article-{{ section.id }} .article-template__copy {
+      min-height: calc(56 * var(--rem));
+      padding: 0 calc(20 * var(--rem));
+      font-size: calc(22 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .article-template__link .svg-wrapper {
+      width: calc(22 * var(--rem));
+      height: calc(22 * var(--rem));
+    }
+
+    #Article-{{ section.id }} .article-template__comments {
+      margin-top: calc(88 * var(--rem));
+    }
+  }
+{%- endstyle -%}
+
+<article id="Article-{{ section.id }}" class="article-template force-full-width">
+  <header class="article-template__shell article-template__header">
+    <h1 class="article-template__title">{{ article.title | escape }}</h1>
+    {%- if section.settings.show_date or section.settings.show_author -%}
+      <div class="article-template__meta">
+        {%- if section.settings.show_date -%}
+          <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+            {{- article.published_at | date: '%b %d, %Y' -}}
+          </time>
+        {%- endif -%}
+        {%- if section.settings.show_author -%}
+          <span>{{ article.author | escape }}</span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    {%- if article.tags.size > 0 -%}
+      <div class="article-template__tags">
+        {%- for tag in article.tags -%}
+          <a class="article-template__tag" href="{{ blog.url }}/tagged/{{ tag | handleize }}">{{ tag | escape }}</a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </header>
+
+  {%- if show_image -%}
+    {%- liquid
+      assign img_w = 1100
+      assign img_h = img_w | divided_by: article.image.aspect_ratio | round
+    -%}
+    <div class="article-template__shell">
+      <div class="article-template__media">
+        <img
+          src="{{ article.image | image_url: width: img_w }}"
+          srcset="{{ article.image | image_url: width: 800 }} 800w, {{ article.image | image_url: width: 1100 }} 1100w, {{ article.image | image_url: width: 1600 }} 1600w, {{ article.image | image_url: width: 1920 }} 1920w"
+          sizes="(max-width: 768px) 92vw, 1100px"
+          alt="{{ article.image.alt | default: article.title | escape }}"
+          width="{{ img_w }}"
+          height="{{ img_h }}"
+          loading="eager"
+          fetchpriority="high"
+        >
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="article-template__shell article-template__content rte">
+    {{ article.content }}
+  </div>
+
+  {%- if section.settings.show_share -%}
+    <div class="article-template__shell">
+      <div class="article-template__share">
+        <span class="article-template__share-label">Share</span>
+        <div class="article-template__share-links">
+          <a
+            class="article-template__share-link"
+            href="https://www.facebook.com/sharer/sharer.php?u={{ share_url | url_encode }}"
+            target="_blank"
+            rel="noopener"
+          >
+            Facebook
+          </a>
+          <a
+            class="article-template__share-link"
+            href="https://twitter.com/intent/tweet?url={{ share_url | url_encode }}"
+            target="_blank"
+            rel="noopener"
+          >
+            X
+          </a>
+          <button type="button" class="article-template__copy" data-share-url="{{ share_url | escape }}">Copy link</button>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="article-template__shell article-template__back">
+    <a href="{{ blog.url }}" class="article-template__link">
+      <span class="svg-wrapper">{{ 'icon-arrow.svg' | inline_asset_content }}</span>
+      {{ 'actions.back_to' | t: title: blog.title }}
+    </a>
+  </div>
+
+  {%- if blog.comments_enabled? -%}
+    <div class="article-template__shell article-template__comments">
+      <h2 class="article-template__comments-title">{{- 'blogs.article.comments_heading' | t: count: article.comments_count -}}</h2>
+      {% paginate article.comments by 10 %}
+        {%- for comment in article.comments -%}
+          <div class="blog-post-comment">
+            {{ comment.content }}
+            <div class="blog-post-comment__author">
+              <span>{{- comment.author | escape -}}</span>
+              <span>{{- 'blogs.article.comment_author_separator' | t -}}</span>
+              <span>{{- comment.created_at | time_tag: format: 'date' -}}</span>
+            </div>
+          </div>
+        {%- endfor -%}
+        {%- render 'pagination-controls', paginate: paginate -%}
+      {% endpaginate %}
+      {%- render 'blog-comment-form', article: article, section_id: section.id -%}
+    </div>
+  {%- endif -%}
+</article>
+
+<script type="application/ld+json">
+  {{ article | structured_data }}
+</script>
+
+{%- if section.settings.show_share -%}
+  <script>
+    (function () {
+      var root = document.getElementById('Article-{{ section.id }}');
+      if (!root) return;
+      root.querySelectorAll('[data-share-url]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var url = button.getAttribute('data-share-url');
+          if (!url || !navigator.clipboard) return;
+          navigator.clipboard.writeText(url).then(function () {
+            var original = button.textContent;
+            button.textContent = 'Copied';
+            window.setTimeout(function () {
+              button.textContent = original;
+            }, 2000);
+          });
+        });
+      });
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Article",
+  "tag": "section",
+  "class": "section section--full-width",
+  "enabled_on": {
+    "templates": ["article"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_featured_image",
+      "label": "Show featured image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_share",
+      "label": "Show share",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Top mobile",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom mobile",
+      "default": 88
+    }
+  ]
+}
+{% endschema %}

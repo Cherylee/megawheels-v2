@@ -117,7 +117,7 @@
                 </scroll-hint>
 
                 <div class="cart-drawer__summary">
-                  {% render 'cart-summary', section_id: 'cart-drawer-section' %}
+                  {% render 'cart-summary', accelerated_checkout_buttons_layout: 'vertical', section_id: 'cart-drawer-section' %}
                 </div>
               </scroll-hint>
             {%- endif -%}
@@ -262,6 +262,15 @@
 
   cart-drawer-component:not(:has(.cart-form)) .cart-drawer__items {
     padding-inline: 0;
+  }
+
+  @media screen and (max-width: 768px) {
+    .cart-drawer__summary .additional-checkout-buttons,
+    .cart-drawer__summary shopify-accelerated-checkout-cart {
+      --shopify-accelerated-checkout-button-block-size: clamp(25px, var(--height-buy-buttons), 55px);
+      max-height: calc(var(--shopify-accelerated-checkout-button-block-size) + 6px);
+      overflow: hidden;
+    }
   }
 
   @media screen and (prefers-reduced-motion: no-preference) {

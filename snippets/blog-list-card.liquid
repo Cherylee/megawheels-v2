@@ -1,0 +1,44 @@
+<a class="blog-list__card" href="{{ article.url }}" data-blog-card {% if hidden %}hidden{% endif %}>
+  <span class="blog-list__media">
+    {%- if article.image -%}
+      {%- liquid
+        assign card_width = 1100
+        assign card_height = card_width | divided_by: article.image.aspect_ratio | round
+      -%}
+      <img
+        src="{{ article.image | image_url: width: card_width }}"
+        srcset="{{ article.image | image_url: width: 800 }} 800w, {{ article.image | image_url: width: 1100 }} 1100w, {{ article.image | image_url: width: 1400 }} 1400w, {{ article.image | image_url: width: 1800 }} 1800w"
+        sizes="(max-width: 768px) 92vw, calc((1100 * var(--rem) - 48 * var(--rem)) / 3)"
+        alt="{{ article.image.alt | default: article.title | escape }}"
+        width="{{ card_width }}"
+        height="{{ card_height }}"
+        {% if loading == 'high' %}
+          loading="eager"
+          fetchpriority="high"
+        {% elsif loading == 'eager' %}
+          loading="eager"
+        {% else %}
+          loading="lazy"
+        {% endif %}
+      >
+    {%- endif -%}
+    {%- if badge != blank -%}
+      <span class="blog-list__badge">{{ badge | escape }}</span>
+    {%- endif -%}
+  </span>
+  <span class="blog-list__body">
+    <time class="blog-list__date" datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+      {{- article.published_at | date: '%b %d, %Y' -}}
+    </time>
+    <span class="blog-list__title">{{ article.title | escape }}</span>
+    {%- if excerpt != blank -%}
+      <span class="blog-list__excerpt">{{ excerpt | escape }}</span>
+    {%- endif -%}
+    <span class="blog-list__more">
+      Read Article
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </span>
+  </span>
+</a>
