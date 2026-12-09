@@ -2,48 +2,52 @@
   <div class="mw-footer__shell">
     <div class="mw-footer__top">
       <div class="mw-footer__columns">
-        <details class="mw-footer__acc" open>
-          <summary class="mw-footer__heading">{{ section.settings.shop_heading | escape }}</summary>
-          <div class="mw-footer__fold">
-            <ul class="mw-footer__links">
-              <li><a href="/pages/sales">Christmas Sale</a></li>
-              <li><a href="/pages/scooter-collection">Electric Scooter</a></li>
-              <li><a href="/products/l2-electric-luggage">Electric Suitcase</a></li>
-              <li><a href="/collections/parts">Accessories</a></li>
-              <li><a href="/collections/all-products">All products</a></li>
-            </ul>
-          </div>
-        </details>
-        <details class="mw-footer__acc" open>
-          <summary class="mw-footer__heading">{{ section.settings.support_heading | escape }}</summary>
-          <div class="mw-footer__fold">
-            <ul class="mw-footer__links">
-              <li><a href="/pages/contact-us">Contact Us</a></li>
-              <li><a href="/pages/warranty">Warranty</a></li>
-              <li><a href="/pages/shipping">Shipping Policy</a></li>
-              <li><a href="/pages/return-and-refund">Return & Refund</a></li>
-              <li><a href="/pages/payments">Payment methods</a></li>
-              <li><a href="/pages/user-manuals">User Manual</a></li>
-            </ul>
-          </div>
-        </details>
-        <details class="mw-footer__acc" open>
-          <summary class="mw-footer__heading">{{ section.settings.about_heading | escape }}</summary>
-          <div class="mw-footer__fold">
-            <ul class="mw-footer__links">
-              <li><a href="/pages/our-story">About Us</a></li>
-              <li><a href="/blogs/post">Blog Posts</a></li>
-              <li><a href="/pages/affiliate-program">Affiliate Program</a></li>
-              <li><a href="/pages/certification">Product Certificate</a></li>
-              {%- if shop.terms_of_service != blank -%}
-                <li><a href="{{ shop.terms_of_service.url }}">Terms of Service</a></li>
-              {%- endif -%}
-              {%- if shop.privacy_policy != blank -%}
-                <li><a href="{{ shop.privacy_policy.url }}">Privacy Policy</a></li>
-              {%- endif -%}
-            </ul>
-          </div>
-        </details>
+        {%- liquid
+          assign shop_menu = section.settings.shop_menu
+          if shop_menu == blank or shop_menu.links.size == 0
+            assign shop_menu = linklists.products
+          endif
+          assign support_menu = section.settings.support_menu
+          if support_menu == blank or support_menu.links.size == 0
+            assign support_menu = linklists.support
+          endif
+          assign about_menu = section.settings.about_menu
+          if about_menu == blank or about_menu.links.size == 0
+            assign about_menu = linklists.explore
+          endif
+        -%}
+        {%- for i in (1..3) -%}
+          {%- liquid
+            case i
+              when 1
+                assign mw_menu = shop_menu
+                assign mw_heading = section.settings.shop_heading
+              when 2
+                assign mw_menu = support_menu
+                assign mw_heading = section.settings.support_heading
+              else
+                assign mw_menu = about_menu
+                assign mw_heading = section.settings.about_heading
+            endcase
+            if mw_heading == blank and mw_menu != blank
+              assign mw_heading = mw_menu.title
+            endif
+          -%}
+          {%- if mw_menu != blank and mw_menu.links.size > 0 -%}
+            <details class="mw-footer__acc" open>
+              <summary class="mw-footer__heading">{{ mw_heading | escape }}</summary>
+              <div class="mw-footer__fold">
+                <ul class="mw-footer__links">
+                  {%- for link in mw_menu.links -%}
+                    <li>
+                      <a href="{{ link.url }}">{{ link.title | escape }}</a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
       </div>
 
       <div class="mw-footer__news">
@@ -170,6 +174,7 @@
 </footer>
 <script>
   (function () {
+    if (window.Shopify && window.Shopify.designMode) return;
     var items = document.querySelectorAll('#shopify-section-{{ section.id }} .mw-footer__acc');
     if (!items.length) return;
     var query = window.matchMedia('(max-width: 768px)');
@@ -531,6 +536,7 @@
       transition: grid-template-rows 0.36s ease;
     }
 
+    html.shopify-design-mode .mw-footer__fold,
     .mw-footer__acc.is-open .mw-footer__fold {
       grid-template-rows: 1fr;
     }
@@ -582,6 +588,7 @@
       transition: opacity 0.28s ease, transform 0.36s ease, padding-bottom 0.36s ease;
     }
 
+    html.shopify-design-mode .mw-footer__links,
     .mw-footer__acc.is-open .mw-footer__links {
       padding: 0 0 calc(32 * var(--rem));
       opacity: 1;
@@ -714,16 +721,34 @@
       "default": "Shop and Learn"
     },
     {
+      "type": "link_list",
+      "id": "shop_menu",
+      "label": "Shop menu",
+      "info": "Uses the Online Store navigation menu. Dropdown items are not shown."
+    },
+    {
       "type": "text",
       "id": "support_heading",
       "label": "Support heading",
       "default": "Support"
     },
     {
+      "type": "link_list",
+      "id": "support_menu",
+      "label": "Support menu",
+      "info": "Uses the Online Store navigation menu. Dropdown items are not shown."
+    },
+    {
       "type": "text",
       "id": "about_heading",
       "label": "Explore heading",
       "default": "Explore"
+    },
+    {
+      "type": "link_list",
+      "id": "about_menu",
+      "label": "Explore menu",
+      "info": "Uses the Online Store navigation menu. Dropdown items are not shown."
     },
     {
       "type": "text",

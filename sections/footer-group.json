@@ -15,8 +15,11 @@
       "type": "megawheels-footer",
       "settings": {
         "shop_heading": "Shop and Learn",
+        "shop_menu": "products",
         "about_heading": "Explore",
+        "about_menu": "explore",
         "support_heading": "Support",
+        "support_menu": "support",
         "newsletter_heading": "Be the first to know!",
         "newsletter_text": "Subscribe for exclusive offers, new launches, and product news.",
         "email_placeholder": "Enter your email",
