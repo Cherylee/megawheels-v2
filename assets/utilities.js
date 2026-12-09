@@ -782,15 +782,22 @@ export class ResizeNotifier extends ResizeObserver {
 }
 
 /**
+ * Viewport where the header switches from hamburger drawer (phone + tablet)
+ * to the full desktop menu. Keep in sync with CSS min-width: 1025px and the
+ * inline script in layout/theme.liquid.
+ */
+export const HEADER_MENU_MIN_WIDTH = 1025;
+
+/**
  * Sets the menuStyle dataset attribute on the header component element.
+ * Phone and tablet use the drawer; PC always shows the expanded menu.
  */
 export function setHeaderMenuStyle() {
   const headerComponent = /** @type {HTMLElement} | null */ (document.querySelector('#header-component'));
   if (headerComponent) {
     window.requestAnimationFrame(() => {
-      const overflowList = headerComponent?.querySelector('overflow-list');
-      const hasReachedMinimum = overflowList && overflowList.hasAttribute('minimum-reached');
-      headerComponent.dataset.menuStyle = isTouchDevice() || hasReachedMinimum ? 'drawer' : 'menu';
+      const useDrawer = !window.matchMedia(`(min-width: ${HEADER_MENU_MIN_WIDTH}px)`).matches;
+      headerComponent.dataset.menuStyle = useDrawer ? 'drawer' : 'menu';
     });
   }
 }

@@ -427,6 +427,8 @@
     align-items: center;
     gap: calc(16 * var(--rem));
     margin-top: calc(48 * var(--rem));
+    padding-top: calc(32 * var(--rem));
+    border-top: 1px solid rgb(255 255 255 / 0.16);
   }
 
   .mw-footer__social {
@@ -442,6 +444,22 @@
     border: 1px solid rgb(255 255 255 / 0.35);
     border-radius: 50%;
     color: #fff;
+    background: transparent;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  @media (hover: hover) {
+    .mw-footer__social a:hover {
+      background: rgb(255 255 255 / 0.14);
+      border-color: rgb(255 255 255 / 0.7);
+      transform: scale(1.08);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mw-footer__social a {
+      transition: none;
+    }
   }
 
   .mw-footer__social svg {
@@ -648,6 +666,7 @@
       justify-items: center;
       gap: calc(24 * var(--rem));
       margin-top: calc(48 * var(--rem));
+      padding-top: calc(40 * var(--rem));
     }
 
     .mw-footer__payments {

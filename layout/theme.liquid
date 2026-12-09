@@ -129,10 +129,8 @@
         (function setHeaderMenuStyle() {
           const headerComponent = document.querySelector('#header-component');
           if (headerComponent) {
-            const isTouchDevice = 'ontouchstart' in window && navigator.maxTouchPoints > 0;
-            const overflowList = headerComponent?.querySelector('overflow-list');
-            const hasReachedMinimum = overflowList && overflowList.hasAttribute('minimum-reached');
-            headerComponent.dataset.menuStyle = isTouchDevice || hasReachedMinimum ? 'drawer' : 'menu';
+            const useDrawer = !window.matchMedia('(min-width: 1025px)').matches;
+            headerComponent.dataset.menuStyle = useDrawer ? 'drawer' : 'menu';
           }
         })();
       </script>
@@ -153,9 +151,7 @@
       </footer>
     </div>
 
-    {% comment %}
-      MEGAWHEELS: cart drawer removed - 2026-12-08
-    {% endcomment %}
+    {% render 'cart-drawer', render_wrapper: true %}
     {% render 'theme-drawer' %}
 
     {% render 'search-modal' %}

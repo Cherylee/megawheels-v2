@@ -785,13 +785,15 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: var(--padding-lg);
+    padding: 0;
+    width: var(--mw-header-icon-hit, 44px);
+    height: var(--mw-header-icon-hit, 44px);
   }
 
   .header__icon--summary .header-drawer-icon {
     margin: auto;
-    width: var(--icon-size-xs);
-    height: var(--icon-size-xs);
+    width: var(--mw-header-icon-size, calc(22 * var(--rem)));
+    height: var(--mw-header-icon-size, calc(22 * var(--rem)));
   }
 
   .menu-drawer__featured-content {

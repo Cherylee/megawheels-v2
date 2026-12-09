@@ -340,19 +340,18 @@
 
 {% stylesheet %}
   body {
-    --header-height: 60px;
+    --header-height: calc(60 * var(--rem));
     --header-group-height: var(--header-height);
     --transparent-header-offset-boolean: 0; /* stylelint-disable-line declaration-property-value-disallowed-list */
   }
 
   .header {
-    /* Set header paddings based on height setting */
-    --header-padding: var(--padding-sm);
+    --mw-header-bar-height: calc(60 * var(--rem));
+    --header-padding: calc(12 * var(--rem));
     --font-paragraph--line-height: 1;
     --header-content-transition-timing: 0s;
 
     display: block;
-    contain: layout style;
     background: transparent;
 
     &:has(.mw-mega) {
@@ -372,18 +371,12 @@
     display: none;
   }
 
-  @media screen and (min-width: 750px) {
-    #header-component[data-menu-style='menu'] :is(.header-menu, .dropdown-localization) {
+  @media screen and (min-width: 1025px) {
+    #header-component :is(.header-menu, .dropdown-localization) {
       display: flex;
     }
-  }
 
-  #header-component[data-menu-style='drawer'] .header__column {
-    display: contents;
-  }
-
-  @media screen and (min-width: 750px) {
-    #header-component[data-menu-style='menu'] .header__navigation-bar-row {
+    #header-component .header__navigation-bar-row {
       display: none;
     }
   }
@@ -648,22 +641,16 @@
   .header__column {
     display: flex;
     align-items: center;
-
-    /* on mobile, header__column nodes are ignored to create a new grid-template-area based on all visible content */
-    @media screen and (max-width: 749px) {
-      display: contents;
-    }
+    min-width: 0;
   }
 
-  .header__column--left,
-  .header__column--center {
-    gap: var(--gap-xl);
-    grid-area: left;
+  .header__column--left {
+    justify-content: flex-start;
+    gap: calc(8 * var(--rem));
   }
 
   .header__column--center {
     justify-content: center;
-    grid-area: center;
 
     header-menu:only-child .overflow-menu::part(list) {
       justify-content: center;
@@ -671,126 +658,23 @@
   }
 
   .header__column--right {
-    gap: var(--gap-xl);
     justify-content: flex-end;
-    grid-area: right;
-
-    .overflow-menu::part(list) {
-      justify-content: flex-end;
-    }
+    gap: calc(4 * var(--rem));
   }
 
   .header__columns {
-    /* Three column layout */
-    --header-left: 1fr;
-    --header-center: auto;
-    --header-right: 1fr;
-    --header-template-columns: var(--header-left) var(--header-center) var(--header-right);
-
-    /* Mobile layout */
-    --header-mobile-bookend: 44px;
+    --padding-block-start: 0px;
+    --padding-block-end: 0px;
+    --padding-inline-start: 0px;
+    --padding-inline-end: 0px;
 
     display: grid;
-    grid-template-areas: 'left center right';
-    grid-gap: var(--gap-xl);
-    grid-template-columns: var(--header-template-columns);
-
-    /* If menu is in center column */
-    &:has(.header__column--center header-menu) {
-      --header-center: auto;
-      --header-left: minmax(max-content, 1fr);
-      --header-right: minmax(max-content, 1fr);
-    }
-
-    /* If there is no center column, make the column the menu is in grow eagerly */
-    &:where(:not(:has(.header__column--center))) {
-      @media screen and (min-width: 750px) {
-        --header-template-columns: var(--header-left) var(--header-right);
-
-        grid-template-areas: 'left right';
-      }
-
-      /* If the header-menu is in the right column */
-      &:has(.header__column--right header-menu) {
-        --header-right: auto;
-        --header-left: minmax(max-content, 1fr);
-      }
-
-      /* If the header-menu is in the left column */
-      &:has(.header__column--left header-menu) {
-        --header-left: auto;
-        --header-right: minmax(max-content, 1fr);
-      }
-    }
-
-    @media screen and (max-width: 749px) {
-      --header-template-columns: var(--header-mobile-bookend) var(--header-mobile-bookend) 1fr
-        var(--header-mobile-bookend) var(--header-mobile-bookend);
-
-      grid-template-areas: 'leftA leftB center rightA rightB';
-      grid-column: span 3;
-      column-gap: 0;
-      align-items: center;
-      padding-block: 0;
-      padding-inline: 0 var(--padding-3xs);
-
-      .header-logo {
-        grid-area: center;
-      }
-
-      &:not(:has(header-actions)) .search-action {
-        grid-area: leftB;
-      }
-
-      &:not(:has(shopify-account)) .search-action {
-        grid-area: rightA;
-      }
-
-      .search-action {
-        grid-area: leftB;
-      }
-
-      header-actions {
-        grid-area: rightB;
-      }
-    }
-  }
-
-  /* not ideal but we need to duplicate these styles for when touch comes into play
-    We could avoid the duplication using js to set the data-menu-style attribute on small screens instead of using @media queries */
-  #header-component[data-menu-style='drawer'] .header__columns {
-    --header-template-columns: var(--header-mobile-bookend) var(--header-mobile-bookend) 1fr
-      var(--header-mobile-bookend) var(--header-mobile-bookend);
-
-    grid-template-areas: 'leftA leftB center rightA rightB';
-    grid-column: span 3;
-    column-gap: 0;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    padding-block: 0;
-    padding-inline: 0 var(--padding-3xs);
-
-    .header-logo {
-      grid-area: center;
-    }
-
-    &:not(:has(header-actions)) .search-action {
-      grid-area: leftB;
-    }
-
-    &:not(:has(shopify-account)) .search-action {
-      grid-area: rightA;
-    }
-
-    .search-action {
-      grid-area: leftB;
-    }
-
-    header-actions {
-      grid-area: rightB;
-    }
+    column-gap: calc(16 * var(--rem));
+    box-sizing: border-box;
   }
 
-  /* Single column layout if there are no columns within */
   .header__columns:not(:has(.header__column)) {
     grid-template-columns: 1fr;
   }
@@ -818,7 +702,19 @@
     transition: opacity var(--animation-speed) var(--animation-easing);
   }
 
-  /* Header action button styles */
+  #header-component {
+    --mw-header-icon-size: min(22px, calc(22 * var(--rem)));
+    --mw-header-icon-hit: 44px;
+  }
+
+  @media screen and (max-width: 768px) {
+    #header-component {
+      --mw-header-bar-height: calc(120 * var(--rem));
+      --header-padding: calc(16 * var(--rem));
+      --mw-header-icon-size: calc(44 * var(--rem));
+    }
+  }
+
   .header-actions__action {
     --button-color: var(--color-foreground);
     color: var(--button-color);
@@ -831,14 +727,15 @@
     }
   }
 
-  .header-actions__action:not(.account-button) .svg-wrapper {
-    height: var(--button-size);
-    width: var(--button-size);
+  .header-actions__action .svg-wrapper {
+    height: var(--mw-header-icon-hit);
+    width: var(--mw-header-icon-hit);
   }
 
-  .header-actions__action:not(.account-button) svg {
-    width: var(--icon-size-md);
-    height: var(--icon-size-md);
+  .header-actions__action .svg-wrapper > svg,
+  .header-actions__action svg {
+    width: var(--mw-header-icon-size);
+    height: var(--mw-header-icon-size);
   }
 
   .header:has(#Details-menu-drawer-container[open]) {
@@ -846,16 +743,134 @@
   }
 
   .header.header--compact {
-    --header-padding: var(--padding-2xs);
+    --header-padding: calc(4 * var(--rem));
   }
 
-  .header__columns {
-    --padding-block-start: var(--header-padding);
-    --padding-block-end: var(--header-padding);
+  .header__row.section > .header__columns {
+    grid-column: 1 / -1;
+    width: calc(1100 * var(--rem));
+    max-width: 100%;
+    margin-inline: auto;
+    min-height: var(--mw-header-bar-height);
+    padding-block: var(--header-padding);
+    box-sizing: border-box;
+  }
+
+  @media screen and (max-width: 1024px) {
+    #header-component {
+      --mw-header-icon-slot: var(--mw-header-icon-size);
+      --mw-header-icon-pair-gap: calc(24 * var(--rem));
+    }
+
+    .header__row.section > .header__columns {
+      position: relative;
+      width: 100%;
+      max-width: none;
+      padding-inline: calc(40 * var(--rem));
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      column-gap: 0;
+    }
+
+    /* Logo 在设置里是左栏，手机端拉出文档流，相对整条导航居中 */
+    #header-component .header-logo {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      height: auto;
+      margin: 0;
+      z-index: 1;
+    }
+
+    .header__column--left,
+    .header__column--right {
+      min-width: 0;
+    }
+
+    #header-component .header__column--left {
+      justify-content: flex-start;
+      gap: var(--mw-header-icon-pair-gap);
+    }
+
+    #header-component .header__column--right {
+      justify-content: flex-end;
+      gap: var(--mw-header-icon-pair-gap);
+    }
+
+    #header-component header-actions {
+      gap: var(--mw-header-icon-pair-gap);
+    }
+
+    #header-component .header__drawer,
+    #header-component header-drawer,
+    #header-component .header__column--left .search-action,
+    #header-component .account-button,
+    #header-component header-actions .header-actions__action {
+      flex: 0 0 var(--mw-header-icon-slot);
+      width: var(--mw-header-icon-slot);
+      max-width: var(--mw-header-icon-slot);
+    }
+
+    #header-component .menu-drawer-container .header__icon--summary,
+    #header-component .header__column--left .search-action,
+    #header-component .header__column--left .search-action .header-actions__action,
+    #header-component .account-button,
+    #header-component .account-button shopify-account,
+    #header-component shopify-account:not(:defined),
+    #header-component header-actions .header-actions__action,
+    #header-component .header-actions__action .svg-wrapper,
+    #header-component .account-button .svg-wrapper,
+    #header-component .header-actions__cart-icon {
+      width: var(--mw-header-icon-slot);
+      min-width: var(--mw-header-icon-slot);
+      max-width: var(--mw-header-icon-slot);
+      height: var(--mw-header-icon-slot);
+      padding: 0;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+
+    #header-component .header__icon--menu,
+    #header-component .header__column--left .search-action .header-actions__action,
+    #header-component header-actions .header-actions__action {
+      position: relative;
+    }
+
+    #header-component .header__icon--menu::before,
+    #header-component .header__column--left .search-action .header-actions__action::before,
+    #header-component header-actions .header-actions__action::before {
+      content: '';
+      position: absolute;
+      inset: -11px;
+    }
+
+    #header-component .header__column--right,
+    #header-component header-actions,
+    #header-component header-actions .header-actions__action,
+    #header-component .header-actions__cart-icon {
+      overflow: visible;
+    }
+
+    #header-component .header-actions__cart-icon {
+      --cart-bubble-size: calc(28 * var(--rem));
+      --cart-bubble-top: calc(-8 * var(--rem));
+      --cart-bubble-right: calc(-8 * var(--rem));
+    }
+
+    #header-component .header-actions__cart-icon .cart-bubble {
+      z-index: 2;
+    }
+
+    #header-component .header-actions__cart-icon.header-actions__cart-icon--has-cart svg {
+      mask: none;
+    }
   }
 
   .header:not(.header--compact) .header__row--bottom {
-    --header-padding: var(--padding-xs);
+    --header-padding: calc(8 * var(--rem));
   }
 
   .header--collapse-row-paddings {

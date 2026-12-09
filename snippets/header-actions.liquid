@@ -153,8 +153,8 @@
   }
 
   .header-actions__custom-icon {
-    width: var(--icon-size-md, 20px);
-    height: var(--icon-size-md, 20px);
+    width: var(--mw-header-icon-size, calc(22 * var(--rem)));
+    height: var(--mw-header-icon-size, calc(22 * var(--rem)));
     object-fit: contain;
     display: block;
   }
@@ -167,13 +167,13 @@
   }
 
   .account-button .svg-wrapper {
-    width: var(--button-size);
-    height: var(--button-size);
+    width: var(--mw-header-icon-hit, calc(44 * var(--rem)));
+    height: var(--mw-header-icon-hit, calc(44 * var(--rem)));
   }
 
   .account-button svg {
-    width: var(--icon-size-md);
-    height: var(--icon-size-md);
+    width: var(--mw-header-icon-size, calc(22 * var(--rem)));
+    height: var(--mw-header-icon-size, calc(22 * var(--rem)));
   }
 
   shopify-account {
@@ -192,8 +192,8 @@
     --shopify-account-dialog-position-top: var(--account-offset-top);
 
     &:not(:defined) {
-      min-width: 44px;
-      height: 44px;
+      min-width: var(--mw-header-icon-hit, 44px);
+      height: var(--mw-header-icon-hit, 44px);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -203,8 +203,8 @@
   }
 
   .account-button__fallback {
-    width: 28px;
-    height: 28px;
+    width: calc(28 * var(--rem));
+    height: calc(28 * var(--rem));
     border-radius: 50%;
     background-color: var(--shopify-account-color-accent, #0a142f);
   }
@@ -222,15 +222,19 @@
 
   header-actions {
     display: flex;
+    align-items: center;
+    gap: calc(4 * var(--rem));
+  }
 
-    @media screen and (max-width: 749px) {
-      justify-self: flex-end;
+  @media screen and (max-width: 1024px) {
+    header-actions {
+      gap: var(--mw-header-icon-pair-gap, calc(24 * var(--rem)));
     }
   }
 
-  @media screen and (min-width: 750px) {
+  @media screen and (min-width: 1025px) {
     .header-actions--text {
-      gap: var(--gap-xl);
+      gap: calc(16 * var(--rem));
     }
 
     .header-actions__text-style {
@@ -241,18 +245,10 @@
     }
   }
 
-  #header-component[data-menu-style='drawer'] header-actions {
-    justify-self: flex-end;
-  }
-
-  .header__column--right header-actions {
-    margin-inline-start: calc(var(--gap-md) * -1);
-  }
-
   .header-actions__cart-icon {
-    --cart-bubble-size: 20px;
-    --cart-bubble-top: 4.5px;
-    --cart-bubble-right: 2.5px;
+    --cart-bubble-size: clamp(14px, calc(20 * var(--rem)), 20px);
+    --cart-bubble-top: clamp(3px, calc(4.5 * var(--rem)), 4.5px);
+    --cart-bubble-right: clamp(2px, calc(2.5 * var(--rem)), 2.5px);
 
     position: relative;
   }
@@ -300,13 +296,13 @@
   }
 
   cart-icon:has(.cart-bubble__text-count:empty) {
-    --cart-bubble-size: 10px;
-    --cart-bubble-top: 9px;
-    --cart-bubble-right: 9px;
+    --cart-bubble-size: calc(10 * var(--rem));
+    --cart-bubble-top: calc(9 * var(--rem));
+    --cart-bubble-right: calc(9 * var(--rem));
 
     .svg-wrapper {
-      --cart-bubble-top: 4px;
-      --cart-bubble-right: 4px;
+      --cart-bubble-top: calc(4 * var(--rem));
+      --cart-bubble-right: calc(4 * var(--rem));
     }
   }
 

@@ -70,19 +70,28 @@ class HeaderComponent extends Component {
    * Keeps the global `--header-height` custom property up to date,
    * which other theme components can then consume
    */
+  #syncHeaderHeight = () => {
+    const roundedHeaderHeight = Math.round(this.getBoundingClientRect().height);
+    document.body.style.setProperty('--header-height', `${roundedHeaderHeight}px`);
+    const topRow = this.querySelector('.header__row--top');
+    if (topRow) {
+      document.body.style.setProperty('--top-row-height', `${Math.round(topRow.getBoundingClientRect().height)}px`);
+    }
+  };
+
   #resizeObserver = new ResizeObserver(([entry]) => {
     if (!entry || !entry.borderBoxSize[0]) return;
 
-    // The initial height is calculated using the .offsetHeight property, which returns an integer.
-    // We round to the nearest integer to avoid unnecessaary reflows.
-    const roundedHeaderHeight = Math.round(entry.borderBoxSize[0].blockSize);
-    document.body.style.setProperty('--header-height', `${roundedHeaderHeight}px`);
+    this.#syncHeaderHeight();
 
-    // Check if the menu drawer should be hidden in favor of the header menu
     if (this.#menuDrawerHiddenWidth && window.innerWidth > this.#menuDrawerHiddenWidth) {
       this.#updateMenuVisibility(false);
     }
   });
+
+  #handleViewportResize = () => {
+    this.#syncHeaderHeight();
+  };
 
   /**
    * Observes the header while scrolling the viewport to track when its actively sticky
@@ -113,10 +122,12 @@ class HeaderComponent extends Component {
   };
 
   /**
-   * Handles the overflow minimum event from the header menu
+   * Handles the overflow minimum event from the header menu.
+   * PC always keeps the expanded menu — drawer is phone/tablet only.
    * @param {OverflowMinimumEvent} event
    */
   #handleOverflowMinimum = (event) => {
+    if (window.matchMedia('(min-width: 1025px)').matches) return;
     this.#updateMenuVisibility(event.detail.minimumReached);
   };
 
@@ -224,6 +235,7 @@ class HeaderComponent extends Component {
   connectedCallback() {
     super.connectedCallback();
     this.#resizeObserver.observe(this);
+    window.addEventListener('resize', this.#handleViewportResize);
     this.addEventListener('overflowMinimum', this.#handleOverflowMinimum);
 
     const stickyMode = this.getAttribute('sticky');
@@ -243,6 +255,7 @@ class HeaderComponent extends Component {
     super.disconnectedCallback();
     this.#resizeObserver.disconnect();
     this.#intersectionObserver?.disconnect();
+    window.removeEventListener('resize', this.#handleViewportResize);
     this.removeEventListener('overflowMinimum', this.#handleOverflowMinimum);
     scrollContainerMediaQuery.removeEventListener('change', this.#handleBreakpointChange);
     this.#scrollContainer?.removeEventListener('scroll', this.#handleWindowScroll);

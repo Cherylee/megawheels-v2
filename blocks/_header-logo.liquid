@@ -43,26 +43,42 @@
   {{ block.shopify_attributes }}
 >
   {% liquid
-    assign logo_width = settings.logo_height | times: settings.logo.aspect_ratio | ceil
-    assign logo_width_mobile = settings.logo_height_mobile | times: settings.logo.aspect_ratio | ceil
-    assign inverse_logo_width = settings.logo_height | times: inverse_logo.aspect_ratio | ceil
-    assign inverse_logo_width_mobile = settings.logo_height_mobile | times: inverse_logo.aspect_ratio | ceil
-    assign logo_style = '--header-logo-image-width: ' | append: logo_width | append: 'px;' | append: '--header-logo-image-width-mobile: ' | append: logo_width_mobile | append: 'px; --header-logo-image-height: ' | append: settings.logo_height | append: 'px; --header-logo-image-height-mobile: ' | append: settings.logo_height_mobile | append: 'px;'
-    assign inverse_logo_style = '--header-logo-image-width: ' | append: inverse_logo_width | append: 'px;' | append: '--header-logo-image-width-mobile: ' | append: inverse_logo_width_mobile | append: 'px; --header-logo-image-height: ' | append: settings.logo_height | append: 'px; --header-logo-image-height-mobile: ' | append: settings.logo_height_mobile | append: 'px;'
+    assign logo_height_pc = settings.logo_height
+    assign logo_height_mob = settings.logo_height_mobile | times: 2
+    assign logo_width = logo_height_pc | times: settings.logo.aspect_ratio | ceil
+    assign logo_width_mobile = logo_height_mob | times: settings.logo.aspect_ratio | ceil
+    assign inverse_logo_width = logo_height_pc | times: inverse_logo.aspect_ratio | ceil
+    assign inverse_logo_width_mobile = logo_height_mob | times: inverse_logo.aspect_ratio | ceil
+    assign logo_src_width = logo_width | times: 4 | at_least: 320
+    assign logo_src_height = logo_src_width | divided_by: settings.logo.aspect_ratio | round
+    assign inverse_src_width = inverse_logo_width | times: 4 | at_least: 320
+    assign inverse_src_height = inverse_src_width | divided_by: inverse_logo.aspect_ratio | round
+    assign logo_sizes = '(max-width: 768px) calc(' | append: logo_width_mobile | append: ' * 100vw / 750), calc(' | append: logo_width | append: ' * 100vw / 1440)'
+    assign inverse_sizes = '(max-width: 768px) calc(' | append: inverse_logo_width_mobile | append: ' * 100vw / 750), calc(' | append: inverse_logo_width | append: ' * 100vw / 1440)'
+    assign logo_style = '--header-logo-image-width: calc(' | append: logo_width | append: ' * var(--rem)); --header-logo-image-width-mobile: calc(' | append: logo_width_mobile | append: ' * var(--rem)); --header-logo-image-height: calc(' | append: logo_height_pc | append: ' * var(--rem)); --header-logo-image-height-mobile: calc(' | append: logo_height_mob | append: ' * var(--rem));'
+    assign inverse_logo_style = '--header-logo-image-width: calc(' | append: inverse_logo_width | append: ' * var(--rem)); --header-logo-image-width-mobile: calc(' | append: inverse_logo_width_mobile | append: ' * var(--rem)); --header-logo-image-height: calc(' | append: logo_height_pc | append: ' * var(--rem)); --header-logo-image-height-mobile: calc(' | append: logo_height_mob | append: ' * var(--rem));'
   %}
 
   <span
     class="header-logo__image-container header-logo__image-container--original"
     data-testid="header-logo"
   >
-    {% render 'image',
-      image: settings.logo,
-      class: 'header-logo__image',
-      height: settings.logo_height,
-      alt_text_fallback: alt_text_fallback,
-      text_fallback: shop.name,
-      style: logo_style
-    %}
+    {%- if settings.logo != blank -%}
+      {{
+        settings.logo
+        | image_url: width: logo_src_width
+        | image_tag:
+          widths: '160, 240, 320, 400, 480, 640, 800',
+          sizes: logo_sizes,
+          width: logo_src_width,
+          height: logo_src_height,
+          alt: alt_text_fallback,
+          class: 'header-logo__image',
+          style: logo_style
+      }}
+    {%- else -%}
+      {{ shop.name }}
+    {%- endif -%}
   </span>
 
   {% if use_inverse_logo %}
@@ -70,14 +86,18 @@
       class="header-logo__image-container header-logo__image-container--inverse"
       data-testid="header-logo-inverse"
     >
-      {% render 'image',
-        image: inverse_logo,
-        class: 'header-logo__image',
-        height: settings.logo_height,
-        alt_text_fallback: alt_text_fallback,
-        text_fallback: shop.name,
-        style: inverse_logo_style
-      %}
+      {{
+        inverse_logo
+        | image_url: width: inverse_src_width
+        | image_tag:
+          widths: '160, 240, 320, 400, 480, 640, 800',
+          sizes: inverse_sizes,
+          width: inverse_src_width,
+          height: inverse_src_height,
+          alt: alt_text_fallback,
+          class: 'header-logo__image',
+          style: inverse_logo_style
+      }}
     </span>
   {% endif %}
 </a>
@@ -90,7 +110,7 @@
   .header-logo {
     display: flex;
     height: 100%;
-    font-size: var(--font-size--md);
+    font-size: calc(18 * var(--rem));
     font-family: var(--font-family);
     font-weight: var(--font-weight);
     font-style: var(--font-style);
@@ -98,6 +118,7 @@
     justify-content: center;
     align-items: center;
     text-decoration: none;
+    flex-shrink: 0;
 
     &[data-hidden-on-home-page] {
       display: none;
@@ -111,12 +132,9 @@
       }
     }
 
-    @media screen and (max-width: 749px) {
+    @media screen and (max-width: 768px) {
       padding: 0;
-    }
-
-    @media screen and (min-width: 750px) {
-      flex-shrink: 0;
+      font-size: calc(32 * var(--rem));
     }
 
     &:hover {
@@ -126,12 +144,14 @@
 
   .header-logo__image {
     object-fit: contain;
-    height: var(--header-logo-image-height-mobile);
-    width: var(--header-logo-image-width-mobile);
+    width: round(nearest, var(--header-logo-image-width), 1px);
+    height: round(nearest, var(--header-logo-image-height), 1px);
+  }
 
-    @media screen and (min-width: 750px) {
-      height: var(--header-logo-image-height);
-      width: var(--header-logo-image-width);
+  @media screen and (max-width: 768px) {
+    .header-logo__image {
+      width: round(nearest, var(--header-logo-image-width-mobile), 1px);
+      height: round(nearest, var(--header-logo-image-height-mobile), 1px);
     }
   }
 
