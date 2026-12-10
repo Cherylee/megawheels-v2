@@ -71,7 +71,7 @@
         "type": "select",
         "id": "megawheels_color_scheme",
         "label": "Brand color scheme",
-        "info": "Three gradient palettes. Fills and large titles use the gradient; dark text on gradient buttons.",
+        "info": "Four gradient palettes from the brand compare. Primary = gradient fill; secondary = gradient outline.",
         "options": [
           {
             "value": "violet",
@@ -84,9 +84,13 @@
           {
             "value": "amber",
             "label": "Orange / Gold"
+          },
+          {
+            "value": "paint",
+            "label": "Factory paint / Orange–Gold–Lemon"
           }
         ],
-        "default": "violet"
+        "default": "paint"
       }
     ]
   },

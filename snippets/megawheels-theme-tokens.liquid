@@ -1,36 +1,44 @@
 {%- liquid
-  assign scheme = settings.megawheels_color_scheme | default: 'violet'
+  assign scheme = settings.megawheels_color_scheme | default: 'paint'
 
   case scheme
     when 'mint'
       assign g1 = '#00E0C6'
       assign g2 = '#5CF36B'
       assign g3 = '#B8FF2E'
-      assign theme_dark = '#087A6B'
-      assign theme_on = '#111111'
+      assign theme_dark = '#0B7A6B'
+      assign theme_on = '#062B26'
     when 'amber'
       assign g1 = '#FF4D00'
       assign g2 = '#FFA200'
       assign g3 = '#FFB800'
-      assign theme_dark = '#833600'
-      assign theme_on = '#111111'
+      assign theme_dark = '#B33600'
+      assign theme_on = '#2B0D00'
+    when 'paint'
+      assign g1 = '#F89028'
+      assign g2 = '#F8B800'
+      assign g3 = '#F8F850'
+      assign theme_dark = '#8A4A00'
+      assign theme_on = '#2B1400'
     else
-      assign g1 = '#6D2BFF'
+      assign g1 = '#6B2BFF'
       assign g2 = '#B23BFF'
       assign g3 = '#FF2E93'
       assign theme_dark = '#4A1AB0'
-      assign theme_on = '#ffffff'
+      assign theme_on = '#F4EEFF'
   endcase
 -%}
 
 {% style %}
   :root {
-    --megawheels-theme-color: linear-gradient(90deg, {{ g1 }} 0%, {{ g2 }} 50%, {{ g3 }} 100%);
+    --megawheels-theme-color: linear-gradient(135deg, {{ g1 }} 0%, {{ g2 }} 55%, {{ g3 }} 100%);
     --megawheels-theme-gradient: var(--megawheels-theme-color);
-    --megawheels-theme-gradient-text: linear-gradient(90deg, {{ g1 }} 0%, {{ g3 }} 100%);
+    --megawheels-theme-gradient-text: linear-gradient(135deg, {{ g1 }} 0%, {{ g3 }} 100%);
     --megawheels-theme-color-fallback: {{ g1 }};
     --megawheels-theme-color-dark: {{ theme_dark }};
     --megawheels-theme-on-color: {{ theme_on }};
+    --megawheels-badge-fill: color-mix(in srgb, {{ g1 }} 16%, #ffffff);
+    --megawheels-badge-ink: {{ g1 }};
     --color-primary-button-text: {{ theme_on }};
     --color-primary-button-hover-text: {{ theme_on }};
     --color-primary-button-background: {{ g1 }};

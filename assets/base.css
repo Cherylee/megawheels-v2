@@ -16,12 +16,12 @@ body {
   --megawheels-design-width-pc: 1440;
   --megawheels-design-width-mob: 750;
   --rem: calc(100vw / var(--megawheels-design-width-pc));
-  --megawheels-theme-color: linear-gradient(90deg, #6d2bff 0%, #b23bff 50%, #ff2e93 100%);
+  --megawheels-theme-color: linear-gradient(135deg, #f89028 0%, #f8b800 55%, #f8f850 100%);
   --megawheels-theme-gradient: var(--megawheels-theme-color);
-  --megawheels-theme-gradient-text: linear-gradient(90deg, #6d2bff 0%, #ff2e93 100%);
-  --megawheels-theme-color-fallback: #6d2bff;
-  --megawheels-theme-color-dark: #4a1ab0;
-  --megawheels-theme-on-color: #ffffff;
+  --megawheels-theme-gradient-text: linear-gradient(135deg, #f89028 0%, #f8f850 100%);
+  --megawheels-theme-color-fallback: #f89028;
+  --megawheels-theme-color-dark: #8a4a00;
+  --megawheels-theme-on-color: #2b1400;
   --megawheels-text-primary: var(--color-foreground);
   --megawheels-text-muted: rgb(var(--color-foreground-rgb) / 0.7);
   --megawheels-section-title: 32;

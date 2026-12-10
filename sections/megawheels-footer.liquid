@@ -471,14 +471,18 @@
     border-radius: calc(6 * var(--rem));
     color: var(--mw-footer-muted);
     background: transparent;
-    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
   }
 
   @media (hover: hover) {
     .mw-footer__social a:hover {
-      background: rgb(255 255 255 / 0.14);
-      border-color: rgb(255 255 255 / 0.7);
-      transform: scale(1.08);
+      background-color: transparent;
+      background-image: linear-gradient(#141414, #141414), var(--megawheels-theme-gradient);
+      background-origin: padding-box, border-box;
+      background-clip: padding-box, border-box;
+      border-color: transparent;
+      color: var(--megawheels-theme-color-fallback);
+      transform: translateY(calc(-2 * var(--rem)));
     }
   }
 
