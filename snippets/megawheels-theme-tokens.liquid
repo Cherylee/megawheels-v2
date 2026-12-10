@@ -1,0 +1,138 @@
+{%- liquid
+  assign scheme = settings.megawheels_color_scheme | default: 'violet'
+
+  case scheme
+    when 'mint'
+      assign g1 = '#00E0C6'
+      assign g2 = '#5CF36B'
+      assign g3 = '#B8FF2E'
+      assign theme_dark = '#087A6B'
+      assign theme_on = '#111111'
+    when 'amber'
+      assign g1 = '#FF4D00'
+      assign g2 = '#FFA200'
+      assign g3 = '#FFB800'
+      assign theme_dark = '#833600'
+      assign theme_on = '#111111'
+    else
+      assign g1 = '#6D2BFF'
+      assign g2 = '#B23BFF'
+      assign g3 = '#FF2E93'
+      assign theme_dark = '#4A1AB0'
+      assign theme_on = '#ffffff'
+  endcase
+-%}
+
+{% style %}
+  :root {
+    --megawheels-theme-color: linear-gradient(90deg, {{ g1 }} 0%, {{ g2 }} 50%, {{ g3 }} 100%);
+    --megawheels-theme-gradient: var(--megawheels-theme-color);
+    --megawheels-theme-gradient-text: linear-gradient(90deg, {{ g1 }} 0%, {{ g3 }} 100%);
+    --megawheels-theme-color-fallback: {{ g1 }};
+    --megawheels-theme-color-dark: {{ theme_dark }};
+    --megawheels-theme-on-color: {{ theme_on }};
+    --color-primary-button-text: {{ theme_on }};
+    --color-primary-button-hover-text: {{ theme_on }};
+    --color-primary-button-background: {{ g1 }};
+    --color-primary-button-hover-background: {{ g1 }};
+    --color-primary-button-border: transparent;
+    --color-primary-button-hover-border: transparent;
+    --color-secondary-button-text: {{ theme_dark }};
+    --color-secondary-button-hover-text: {{ theme_dark }};
+    --color-secondary-button-background: #ffffff;
+    --color-secondary-button-hover-background: #ffffff;
+    --color-secondary-button-border: {{ g1 }};
+    --color-secondary-button-hover-border: {{ g1 }};
+    --megawheels-theme-glow-start: {{ g1 }};
+    --megawheels-theme-glow-end: {{ g3 }};
+    --megawheels-surface-glow:
+      radial-gradient(ellipse 80% 70% at 0% 100%, color-mix(in srgb, {{ g3 }} 38%, transparent), transparent 68%),
+      radial-gradient(ellipse 80% 70% at 100% 0%, color-mix(in srgb, {{ g1 }} 38%, transparent), transparent 68%);
+    --megawheels-surface-dark:
+      radial-gradient(ellipse 62% 110% at 90% 50%, color-mix(in srgb, {{ g1 }} 48%, transparent), transparent 72%);
+  }
+
+  .megawheels-surface-glow,
+  .shopify-section:not(.header-section) .section-background {
+    background-color: #ffffff;
+    background-image: var(--megawheels-surface-glow);
+    background-repeat: no-repeat;
+  }
+
+  .shopify-section:has(.hero) .section-background {
+    background-image: none;
+    background-color: transparent;
+  }
+
+  .megawheels-surface-dark {
+    background-color: #0a0a0a;
+    background-image: var(--megawheels-surface-dark);
+    background-repeat: no-repeat;
+  }
+
+  .megawheels-divider,
+  .megawheels-divider--thin {
+    display: block;
+    width: 100%;
+    border: 0;
+    background-image: var(--megawheels-theme-gradient);
+    background-color: var(--megawheels-theme-color-fallback);
+  }
+
+  .megawheels-divider {
+    height: 4px;
+  }
+
+  .megawheels-divider--thin {
+    height: 2px;
+  }
+
+  .button:not(.button-secondary, .button-unstyled, .close-button),
+  .megawheels-button,
+  button.shopify-payment-button__button--unbranded {
+    --button-color: {{ theme_on }};
+    --button-background-color: {{ g1 }};
+    --button-border-color: transparent;
+    background-color: {{ g1 }};
+    background-image: var(--megawheels-theme-color);
+    color: {{ theme_on }};
+  }
+
+  .button:not(.button-secondary, .button-unstyled, .close-button):hover,
+  .megawheels-button:hover,
+  button.shopify-payment-button__button--unbranded:hover:not([disabled]) {
+    --button-color: {{ theme_on }};
+    --button-background-color: {{ g1 }};
+    background-image: var(--megawheels-theme-color);
+    color: {{ theme_on }};
+  }
+
+  .button.button-secondary:not(.button-unstyled),
+  .megawheels-button--outline {
+    --button-color: {{ theme_dark }};
+    --button-background-color: #ffffff;
+    --button-border-color: transparent;
+    color: {{ theme_dark }};
+    background-color: #ffffff;
+    background-image: linear-gradient(#ffffff, #ffffff), var(--megawheels-theme-color);
+    background-origin: padding-box, border-box;
+    background-clip: padding-box, border-box;
+    border: 2px solid transparent;
+    box-shadow: none;
+  }
+
+  .button.button-secondary:not(.button-unstyled):hover,
+  .megawheels-button--outline:hover {
+    --button-color: {{ theme_dark }};
+    --button-background-color: #ffffff;
+    color: {{ theme_dark }};
+    background-image: linear-gradient(#ffffff, #ffffff), var(--megawheels-theme-color);
+    background-origin: padding-box, border-box;
+    background-clip: padding-box, border-box;
+  }
+
+  .close-button,
+  .button-unstyled {
+    background-image: none;
+  }
+{% endstyle %}

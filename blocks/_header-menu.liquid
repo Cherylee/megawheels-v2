@@ -530,7 +530,7 @@
 
   .header-menu .menu-list__link[aria-haspopup='true'][aria-expanded='true'] .menu-list__link-title::after,
   .header-menu .menu-list__link[aria-haspopup='true'].is-mega-open .menu-list__link-title::after {
-    border-color: var(--megawheels-theme-color);
+    border-color: var(--megawheels-theme-color-fallback);
     transform: rotate(-135deg);
   }
 
@@ -548,7 +548,7 @@
     }
 
     .header-menu .menu-list__link[aria-haspopup='true']:hover .menu-list__link-title::after {
-      border-color: var(--megawheels-theme-color);
+      border-color: var(--megawheels-theme-color-fallback);
       transform: rotate(-135deg);
     }
   }
@@ -689,7 +689,11 @@
   }
 
   .mw-mega__link.is-active {
-    color: var(--megawheels-theme-color);
+    color: var(--megawheels-theme-color-fallback);
+    background-image: var(--megawheels-theme-gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
   .mw-mega__link.is-active::before {
@@ -702,7 +706,11 @@
 
   @media (hover: hover) {
     .mw-mega__link:hover {
-      color: var(--megawheels-theme-color);
+      color: var(--megawheels-theme-color-fallback);
+      background-image: var(--megawheels-theme-gradient-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .mw-mega__link:hover span {
@@ -793,7 +801,7 @@
     padding: 0 calc(32 * var(--rem));
     border-radius: calc(4 * var(--rem));
     background: var(--megawheels-theme-color);
-    color: #111;
+    color: var(--megawheels-theme-on-color);
     font-size: calc(15 * var(--rem));
     font-weight: 700;
     line-height: 1;
@@ -848,7 +856,7 @@
     padding: 0 calc(18 * var(--rem));
     border-radius: var(--buttons-radius, calc(40 * var(--rem)));
     background: var(--megawheels-theme-color);
-    color: #111;
+    color: var(--megawheels-theme-on-color);
     font-size: calc(var(--megawheels-button-font-size, 14) * var(--rem));
     font-weight: var(--megawheels-button-font-weight, 600);
   }

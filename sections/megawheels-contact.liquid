@@ -171,7 +171,11 @@
   }
 
   .megawheels-contact__text a {
-    color: var(--megawheels-theme-color);
+    color: var(--megawheels-theme-color-fallback);
+    background-image: var(--megawheels-theme-gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
   .megawheels-contact__fields {

@@ -28,7 +28,7 @@
   {% endif %}
 >
   <span
-    class="divider__line"
+    class="divider__line{% if settings.divider_color == blank %} megawheels-divider-line{% endif %}"
     style="
       --divider-border-thickness: {{ settings.thickness }}px;
       {% unless full_width %}
@@ -53,5 +53,13 @@
     border-radius: calc(var(--style-border-radius-sm) * var(--divider-border-rounded));
     flex-basis: var(--divider-flex-basis);
     min-height: var(--divider-flex-basis);
+  }
+
+  .divider__line.megawheels-divider-line {
+    border: 0;
+    min-height: var(--divider-border-thickness);
+    height: var(--divider-border-thickness);
+    background-image: var(--megawheels-theme-gradient);
+    background-color: var(--megawheels-theme-color-fallback);
   }
 {% endstylesheet %}

@@ -51,12 +51,19 @@
       </div>
 
       <div class="mw-footer__news">
-        {%- if settings.logo != blank -%}
+        {%- if settings.logo_inverse != blank or settings.logo != blank -%}
+          {%- liquid
+            if settings.logo_inverse != blank
+              assign footer_logo = settings.logo_inverse
+            else
+              assign footer_logo = settings.logo
+            endif
+            assign footer_logo_width = 640
+            assign footer_logo_height = footer_logo_width | divided_by: footer_logo.aspect_ratio | round
+          -%}
           <a class="mw-footer__logo" href="{{ routes.root_url }}">
-            {%- assign footer_logo_width = 640 -%}
-            {%- assign footer_logo_height = footer_logo_width | divided_by: settings.logo.aspect_ratio | round -%}
             {{
-              settings.logo
+              footer_logo
               | image_url: width: footer_logo_width
               | image_tag:
                 widths: '200, 320, 480, 640, 800',
@@ -231,10 +238,24 @@
 {% stylesheet %}
   .mw-footer {
     --mw-footer-muted: #afb6bf;
-    background: #141414;
+    position: relative;
+    background-color: #0a0a0a;
+    background-image: var(--megawheels-surface-dark);
+    background-repeat: no-repeat;
     color: var(--mw-footer-muted);
     padding-top: calc(var(--mw-footer-pad-top, 80) * var(--rem));
     padding-bottom: calc(var(--mw-footer-pad-bottom, 40) * var(--rem));
+  }
+
+  .mw-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-image: var(--megawheels-theme-gradient);
+    background-color: var(--megawheels-theme-color-fallback);
   }
 
   .mw-footer__shell {
@@ -367,7 +388,7 @@
     border: 0;
     border-radius: 0 calc(4 * var(--rem)) calc(4 * var(--rem)) 0;
     background: var(--megawheels-theme-color);
-    color: #111;
+    color: var(--megawheels-theme-on-color);
     padding: 0 calc(18 * var(--rem));
     min-height: calc(var(--megawheels-button-height, 40) * var(--rem));
     font-size: calc(var(--megawheels-button-font-size, 14) * var(--rem));

@@ -68,11 +68,25 @@
         }
       },
       {
-        "type": "color",
-        "id": "megawheels_theme_color",
-        "label": "Theme color",
-        "default": "#fed925",
-        "info": "Placeholder. Buttons and menu highlights all read this one color."
+        "type": "select",
+        "id": "megawheels_color_scheme",
+        "label": "Brand color scheme",
+        "info": "Three gradient palettes. Fills and large titles use the gradient; dark text on gradient buttons.",
+        "options": [
+          {
+            "value": "violet",
+            "label": "Violet / Pink"
+          },
+          {
+            "value": "mint",
+            "label": "Mint / Lime"
+          },
+          {
+            "value": "amber",
+            "label": "Orange / Gold"
+          }
+        ],
+        "default": "violet"
       }
     ]
   },

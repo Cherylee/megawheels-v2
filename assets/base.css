@@ -16,7 +16,12 @@ body {
   --megawheels-design-width-pc: 1440;
   --megawheels-design-width-mob: 750;
   --rem: calc(100vw / var(--megawheels-design-width-pc));
-  --megawheels-theme-color: var(--color-primary-button-background);
+  --megawheels-theme-color: linear-gradient(90deg, #6d2bff 0%, #b23bff 50%, #ff2e93 100%);
+  --megawheels-theme-gradient: var(--megawheels-theme-color);
+  --megawheels-theme-gradient-text: linear-gradient(90deg, #6d2bff 0%, #ff2e93 100%);
+  --megawheels-theme-color-fallback: #6d2bff;
+  --megawheels-theme-color-dark: #4a1ab0;
+  --megawheels-theme-on-color: #ffffff;
   --megawheels-text-primary: var(--color-foreground);
   --megawheels-text-muted: rgb(var(--color-foreground-rgb) / 0.7);
   --megawheels-section-title: 32;
@@ -53,6 +58,21 @@ body {
   font-weight: 700;
   line-height: 1.2;
   color: var(--megawheels-text-primary);
+}
+
+.megawheels-theme-text,
+.megawheels-gradient-text {
+  color: var(--megawheels-theme-color-fallback);
+}
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .megawheels-theme-text,
+  .megawheels-gradient-text {
+    background-image: var(--megawheels-theme-gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 html {
@@ -1722,7 +1742,11 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) .volume-pricing-note {
 
 @media (hover: hover) {
   #MainContent .shopify-policy__body a:hover {
-    color: var(--megawheels-theme-color);
+    color: var(--megawheels-theme-color-fallback);
+    background-image: var(--megawheels-theme-gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 }
 
