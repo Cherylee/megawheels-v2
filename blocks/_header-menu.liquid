@@ -803,7 +803,7 @@
     background: var(--megawheels-theme-color);
     color: var(--megawheels-theme-on-color);
     font-size: calc(15 * var(--rem));
-    font-weight: 700;
+    font-weight: var(--megawheels-button-font-weight, 500);
     line-height: 1;
     text-decoration: none;
   }
@@ -858,7 +858,7 @@
     background: var(--megawheels-theme-color);
     color: var(--megawheels-theme-on-color);
     font-size: calc(var(--megawheels-button-font-size, 14) * var(--rem));
-    font-weight: var(--megawheels-button-font-weight, 600);
+    font-weight: var(--megawheels-button-font-weight, 500);
   }
 
   @media screen and (max-width: 768px) {

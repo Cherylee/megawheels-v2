@@ -32,7 +32,7 @@ body {
   --megawheels-button-radius: 40;
   --megawheels-button-font-size: 14;
   --megawheels-button-font-size-mobile: 22;
-  --megawheels-button-font-weight: 600;
+  --megawheels-button-font-weight: 500;
   --hover-lift-amount: 4px;
   --hover-scale-amount: 1.03;
   --hover-subtle-zoom-amount: 1.015;
@@ -1085,7 +1085,7 @@ button.shopify-payment-button__button--unbranded {
   border: none;
   font-family: var(--font-paragraph--family);
   font-style: var(--font-paragraph--style);
-  font-weight: var(--font-paragraph--weight);
+  font-weight: var(--megawheels-button-font-weight, 500);
   font-size: var(--font-paragraph--size);
   line-height: var(--font-paragraph--line-height);
   margin-block: 0;
